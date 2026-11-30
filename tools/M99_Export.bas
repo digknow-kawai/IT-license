@@ -1,31 +1,37 @@
 Attribute VB_Name = "M99_Export"
 Option Explicit
-'==========================================================
-' M99_Export : VBAモジュールを src\vba へ一括エクスポート（Git管理用）
-'  事前に［トラストセンター］→［マクロの設定］→
-'  「VBA プロジェクト オブジェクト モデルへのアクセスを信頼する」をオンにする
-'  ブックはリポジトリ直下の tool フォルダに置く想定（..\src\vba へ出力）
-'==========================================================
+'==============================================================================
+' VBAモジュールを src\vba へ一括エクスポート（Git 管理用）
+'   ・ブックはリポジトリ直下の tool フォルダーに置き、出力先は ..\src\vba を想定
+'   ・事前に Excel のトラストセンターで
+'     「VBA プロジェクト オブジェクト モデルへのアクセスを信頼する」を有効にすること
+'==============================================================================
+
 Public Sub ExportModules()
-    Dim c As Object, ext As String, root As String, dirPath As String, n As Long
-    root = ThisWorkbook.Path & "\.."
-    If Dir(root & "\src", vbDirectory) = "" Then root = ThisWorkbook.Path
-    dirPath = root & "\src\vba\"
-    If Dir(root & "\src", vbDirectory) = "" Then MkDir root & "\src"
-    If Dir(dirPath, vbDirectory) = "" Then MkDir dirPath
-    For Each c In ThisWorkbook.VBProject.VBComponents
+    Dim comp As Object
+    Dim sep As String, root As String, outDir As String, ext As String
+    Dim n As Long
+
+    sep = Application.PathSeparator
+    root = ThisWorkbook.Path & sep & ".."
+    If Len(Dir(root & sep & "src", vbDirectory)) = 0 Then root = ThisWorkbook.Path
+    If Len(Dir(root & sep & "src", vbDirectory)) = 0 Then MkDir root & sep & "src"
+    outDir = root & sep & "src" & sep & "vba"
+    If Len(Dir(outDir, vbDirectory)) = 0 Then MkDir outDir
+
+    For Each comp In ThisWorkbook.VBProject.VBComponents
         ext = ""
-        Select Case c.Type
-            Case 1: ext = ".bas"                    ' 標準モジュール
-            Case 2: ext = ".cls"                    ' クラスモジュール
-            Case 3: ext = ".frm"                    ' ユーザーフォーム
-            Case 100                                ' ThisWorkbook・シート（コードがあるものだけ）
-                If c.CodeModule.CountOfLines > 1 Then ext = ".cls"
+        Select Case comp.Type
+            Case 1: ext = ".bas"                                     ' 標準モジュール
+            Case 2: ext = ".cls"                                     ' クラスモジュール
+            Case 3: ext = ".frm"                                     ' ユーザーフォーム
+            Case 100: If comp.CodeModule.CountOfLines > 1 Then ext = ".cls"   ' ThisWorkbook / シート
         End Select
-        If ext <> "" And c.Name <> "M99_Export" Then
-            c.Export dirPath & c.Name & ext
+        If Len(ext) > 0 And comp.Name <> "M99_Export" Then
+            comp.Export outDir & sep & comp.Name & ext
             n = n + 1
         End If
-    Next c
-    MsgBox n & " 個のモジュールをエクスポートしました。" & vbCrLf & dirPath, vbInformation
+    Next comp
+
+    MsgBox n & " 件のモジュールをエクスポートしました。" & vbLf & outDir, vbInformation, "ExportModules"
 End Sub
