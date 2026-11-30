@@ -1,12 +1,12 @@
 Attribute VB_Name = "M06_Log"
 Option Explicit
 '==============================================================================
-' å®Ÿè¡Œãƒ­ã‚°ã¨ä¿ç®¡
+' ÀsƒƒO‚Æ•ÛŠÇ
 '==============================================================================
 
 '------------------------------------------------------------------------------
-' LOG_å®Ÿè¡Œãƒ­ã‚° ã®æ¬¡ã®è¡Œã« æ—¥æ™‚ãƒ»å®Ÿè¡Œè€…ãƒ»å‡¦ç†ãƒ»çµæœãƒ»ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ ã‚’è¿½è¨˜
-'   â€» ãƒ­ã‚°è¨˜éŒ²ã®å¤±æ•—ã¯å‘¼ã³å‡ºã—å…ƒã¸ä¼ãˆãªã„ï¼ˆæ¥­å‹™å‡¦ç†ã‚’å„ªå…ˆï¼‰
+' LOG_ÀsƒƒO ‚ÌŸ‚Ìs‚É “úEÀsÒEˆ—EŒ‹‰ÊEƒƒbƒZ[ƒW ‚ğ’Ç‹L
+'   ¦ ƒƒO‹L˜^‚Ì¸”s‚ÍŒÄ‚Ño‚µŒ³‚Ö“`‚¦‚È‚¢i‹Æ–±ˆ—‚ğ—Dæj
 '------------------------------------------------------------------------------
 Public Sub WriteLog(ByVal procName As String, ByVal result As String, Optional ByVal msg As String = "")
     Dim ws As Worksheet
@@ -27,8 +27,8 @@ Public Sub WriteLog(ByVal procName As String, ByVal result As String, Optional B
 End Sub
 
 '------------------------------------------------------------------------------
-' ãƒ–ãƒƒã‚¯ã¨åŒã˜å ´æ‰€ã®ã€Œæ£šå¸ä¿ç®¡ã€ãƒ•ã‚©ãƒ«ãƒ€ãƒ¼ã¸æ—¥æ™‚ä»˜ãã®ä¿ç®¡ã‚³ãƒ”ãƒ¼ã‚’ä½œæˆ
-'   â€» silent ã¯äº’æ›ã®ãŸã‚å—ã‘å–ã‚‹ã®ã¿
+' ƒuƒbƒN‚Æ“¯‚¶êŠ‚Ìu’I‰µ•ÛŠÇvƒtƒHƒ‹ƒ_[‚Ö“ú•t‚«‚Ì•ÛŠÇƒRƒs[‚ğì¬
+'   ¦ silent ‚ÍŒİŠ·‚Ì‚½‚ßó‚¯æ‚é‚Ì‚İ
 '------------------------------------------------------------------------------
 Public Sub WriteLogAndArchive(Optional ByVal silent As Boolean = False)
     Dim sep As String, folder As String, baseName As String, fn As String
@@ -36,12 +36,12 @@ Public Sub WriteLogAndArchive(Optional ByVal silent As Boolean = False)
     Dim t As Date
 
     If Len(ThisWorkbook.Path) = 0 Then
-        WriteLog "WriteLogAndArchive", "ã‚¹ã‚­ãƒƒãƒ—", "ãƒ–ãƒƒã‚¯ãŒæœªä¿å­˜ã®ãŸã‚ä¿ç®¡ã‚³ãƒ”ãƒ¼ã‚’ä½œæˆã—ã¾ã›ã‚“ã§ã—ãŸ"
+        WriteLog "WriteLogAndArchive", "ƒXƒLƒbƒv", "ƒuƒbƒN‚ª–¢•Û‘¶‚Ì‚½‚ß•ÛŠÇƒRƒs[‚ğì¬‚µ‚Ü‚¹‚ñ‚Å‚µ‚½"
         Exit Sub
     End If
 
     sep = Application.PathSeparator
-    folder = ThisWorkbook.Path & sep & "æ£šå¸ä¿ç®¡"
+    folder = ThisWorkbook.Path & sep & "’I‰µ•ÛŠÇ"
     If Len(Dir(folder, vbDirectory)) = 0 Then MkDir folder
 
     baseName = ThisWorkbook.Name
@@ -51,6 +51,6 @@ Public Sub WriteLogAndArchive(Optional ByVal silent As Boolean = False)
     fn = folder & sep & baseName & "_" & Format$(t, "yyyymmdd") & "_" & _
          Right$("0" & Hour(t), 2) & Right$("0" & Minute(t), 2) & Right$("0" & Second(t), 2) & ".xlsm"
 
-    WriteLog "WriteLogAndArchive", "å®Œäº†", "ä¿ç®¡å…ˆ=" & fn
+    WriteLog "WriteLogAndArchive", "Š®—¹", "•ÛŠÇæ=" & fn
     ThisWorkbook.SaveCopyAs fn
 End Sub

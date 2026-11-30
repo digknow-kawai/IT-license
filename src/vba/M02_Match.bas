@@ -1,42 +1,42 @@
 Attribute VB_Name = "M02_Match"
 Option Explicit
 '==============================================================================
-' ç…§åˆãƒ»å·®ç•°åˆ¤å®š
-'   è³‡ç”£å°å¸³ã‚’èµ·ç‚¹ã«ã€ã‚¤ãƒ³ãƒ™ãƒ³ãƒˆãƒªï¼ˆã‚·ãƒªã‚¢ãƒ«ï¼‰ã¨äººäº‹ãƒã‚¹ã‚¿ï¼ˆç¤¾å“¡ç•ªå·ï¼‰ã‚’çªãåˆã‚ã›ã€
-'   å·®ç•°åŒºåˆ†ãƒ»å„ªå…ˆåº¦ãƒ»å¯¾å¿œæ¡ˆã‚’ OUT_ç…§åˆçµæœ ã«å‡ºåŠ›ã—ã¾ã™ã€‚
+' Æ‡E·ˆÙ”»’è
+'   ‘Y‘ä’ ‚ğ‹N“_‚ÉAƒCƒ“ƒxƒ“ƒgƒŠiƒVƒŠƒAƒ‹j‚Æl–ƒ}ƒXƒ^iĞˆõ”Ô†j‚ğ“Ë‚«‡‚í‚¹A
+'   ·ˆÙ‹æ•ªE—Dæ“xE‘Î‰ˆÄ‚ğ OUT_Æ‡Œ‹‰Ê ‚Éo—Í‚µ‚Ü‚·B
 '==============================================================================
 
-'--- åˆ¤å®šåŸºæº– -----------------------------------------------------------------
-Private Const DAYS_NO_CONTACT As Long = 60   ' é•·æœŸæœªé€šä¿¡ã¨ã¿ãªã™æ—¥æ•°ï¼ˆè¶…éï¼‰
-Private Const DAYS_LEASE_WARN As Long = 90   ' ãƒªãƒ¼ã‚¹æº€äº†é–“è¿‘ã¨ã¿ãªã™æ—¥æ•°ï¼ˆä»¥ä¸‹ï¼‰
-Private Const RESULT_COLS As Long = 13       ' ç…§åˆçµæœã®åˆ—æ•°
+'--- ”»’èŠî€ -----------------------------------------------------------------
+Private Const DAYS_NO_CONTACT As Long = 60   ' ’·Šú–¢’ÊM‚Æ‚İ‚È‚·“ú”i’´‰ßj
+Private Const DAYS_LEASE_WARN As Long = 90   ' ƒŠ[ƒX–—¹ŠÔ‹ß‚Æ‚İ‚È‚·“ú”iˆÈ‰ºj
+Private Const RESULT_COLS As Long = 13       ' Æ‡Œ‹‰Ê‚Ì—ñ”
 
-'--- IN_äººäº‹ãƒã‚¹ã‚¿ ã®åˆ— ---------------------------------------------------------
+'--- IN_l–ƒ}ƒXƒ^ ‚Ì—ñ ---------------------------------------------------------
 Private Const HR_COLS As Long = 5
-Private Const HR_ID As Long = 1        ' ç¤¾å“¡ç•ªå·
-Private Const HR_NAME As Long = 2      ' æ°å
-Private Const HR_DEPT As Long = 3      ' æ‰€å±
-Private Const HR_SITE As Long = 4      ' æ‹ ç‚¹
-Private Const HR_STATUS As Long = 5    ' åœ¨ç±åŒºåˆ†ï¼ˆåœ¨ç±ï¼ä¼‘è·ï¼é€€è·ï¼‰
+Private Const HR_ID As Long = 1        ' Ğˆõ”Ô†
+Private Const HR_NAME As Long = 2      ' –¼
+Private Const HR_DEPT As Long = 3      ' Š‘®
+Private Const HR_SITE As Long = 4      ' ‹’“_
+Private Const HR_STATUS As Long = 5    ' İĞ‹æ•ªiİĞ^‹xE^‘ŞEj
 
-'--- IN_è³‡ç”£å°å¸³ ã®åˆ— ---------------------------------------------------------
+'--- IN_‘Y‘ä’  ‚Ì—ñ ---------------------------------------------------------
 Private Const AS_COLS As Long = 8
-Private Const AS_NO As Long = 1        ' è³‡ç”£ç•ªå·
-Private Const AS_KUBUN As Long = 4     ' åˆ©ç”¨åŒºåˆ†ï¼ˆè²¸ä¸ï¼äºˆå‚™ï¼‰
-Private Const AS_SERIAL As Long = 5    ' ã‚·ãƒªã‚¢ãƒ«
-Private Const AS_USER As Long = 6      ' ä½¿ç”¨è€…ç¤¾å“¡ç•ªå·
-Private Const AS_SITE As Long = 7      ' è¨­ç½®æ‹ ç‚¹
-Private Const AS_LEASE As Long = 8     ' ãƒªãƒ¼ã‚¹æº€äº†æ—¥
+Private Const AS_NO As Long = 1        ' ‘Y”Ô†
+Private Const AS_KUBUN As Long = 4     ' —˜—p‹æ•ªi‘İ—^^—\”õj
+Private Const AS_SERIAL As Long = 5    ' ƒVƒŠƒAƒ‹
+Private Const AS_USER As Long = 6      ' g—pÒĞˆõ”Ô†
+Private Const AS_SITE As Long = 7      ' İ’u‹’“_
+Private Const AS_LEASE As Long = 8     ' ƒŠ[ƒX–—¹“ú
 
-'--- IN_ã‚¤ãƒ³ãƒ™ãƒ³ãƒˆãƒª ã®åˆ— -------------------------------------------------------
+'--- IN_ƒCƒ“ƒxƒ“ƒgƒŠ ‚Ì—ñ -------------------------------------------------------
 Private Const IV_COLS As Long = 4
-Private Const IV_HOST As Long = 1      ' ãƒ›ã‚¹ãƒˆå
-Private Const IV_SERIAL As Long = 2    ' ã‚·ãƒªã‚¢ãƒ«
-Private Const IV_USER As Long = 3      ' ãƒ­ã‚°ã‚ªãƒ³ãƒ¦ãƒ¼ã‚¶ãƒ¼ï¼ˆç¤¾å“¡ç•ªå·ï¼‰
-Private Const IV_LAST As Long = 4      ' æœ€çµ‚é€šä¿¡æ—¥
+Private Const IV_HOST As Long = 1      ' ƒzƒXƒg–¼
+Private Const IV_SERIAL As Long = 2    ' ƒVƒŠƒAƒ‹
+Private Const IV_USER As Long = 3      ' ƒƒOƒIƒ“ƒ†[ƒU[iĞˆõ”Ô†j
+Private Const IV_LAST As Long = 4      ' ÅI’ÊM“ú
 
 '------------------------------------------------------------------------------
-' ç…§åˆãƒ»åˆ¤å®šã®ãƒ¡ã‚¤ãƒ³
+' Æ‡E”»’è‚ÌƒƒCƒ“
 '------------------------------------------------------------------------------
 Public Sub MatchAndJudge(ByVal baseDate As Date)
     Dim wsR As Worksheet
@@ -59,7 +59,7 @@ Public Sub MatchAndJudge(ByVal baseDate As Date)
     BuildIndex cAsset, asset, AS_SERIAL
     BuildIndex cInv, inv, IV_SERIAL
 
-    ' æ—¢å­˜ã®æ‹…å½“è€…ã‚³ãƒ¡ãƒ³ãƒˆã‚’ã€Œè³‡ç”£ç•ªå·|ã‚·ãƒªã‚¢ãƒ«ã€ã‚­ãƒ¼ã§é€€é¿
+    ' Šù‘¶‚Ì’S“–ÒƒRƒƒ“ƒg‚ğu‘Y”Ô†|ƒVƒŠƒAƒ‹vƒL[‚Å‘Ş”ğ
     lr = LastRow(wsR)
     If lr >= FIRST_ROW Then
         cm = wsR.Range(wsR.Cells(FIRST_ROW, 1), wsR.Cells(lr, RESULT_COLS)).Value
@@ -74,7 +74,7 @@ Public Sub MatchAndJudge(ByVal baseDate As Date)
     nI = RowsOf(inv)
     ReDim outArr(1 To IIf(nA + nI > 0, nA + nI, 1), 1 To RESULT_COLS)
 
-    '--- è³‡ç”£å°å¸³ã‚’èµ·ç‚¹ã¨ã—ãŸç…§åˆ ---------------------------------------------
+    '--- ‘Y‘ä’ ‚ğ‹N“_‚Æ‚µ‚½Æ‡ ---------------------------------------------
     For i = 1 To nA
         n = n + 1
         flags = "": acts = "": isHigh = False
@@ -87,68 +87,68 @@ Public Sub MatchAndJudge(ByVal baseDate As Date)
         outArr(n, 3) = uid
         outArr(n, 6) = aSite
 
-        ' ä½¿ç”¨è€…ã®äººäº‹æƒ…å ±
+        ' g—pÒ‚Ìl–î•ñ
         If TryIndex(cHR, uid, h) Then
             outArr(n, 4) = hr(h, HR_NAME)
             outArr(n, 5) = hr(h, HR_DEPT)
             hSite = CStr(hr(h, HR_SITE))
             If Len(hSite) > 0 Then outArr(n, 6) = hSite
             Select Case Trim$(CStr(hr(h, HR_STATUS)))
-                Case "é€€è·"
-                    AddFlag flags, acts, "é€€è·è€…å‰²å½“", "é€€è·è€…ã«å‰²å½“ä¸­ã€‚æ©Ÿå™¨ã‚’å›åã—ã€å¾Œä»»è€…ã¸ã®å†å‰²å½“ã¾ãŸã¯è¿”å´ã‚’æ‰‹é…"
+                Case "‘ŞE"
+                    AddFlag flags, acts, "‘ŞEÒŠ„“–", "‘ŞEÒ‚ÉŠ„“–’†B‹@Ší‚ğ‰ñû‚µAŒã”CÒ‚Ö‚ÌÄŠ„“–‚Ü‚½‚Í•Ô‹p‚ğè”z"
                     isHigh = True
-                Case "ä¼‘è·"
-                    AddFlag flags, acts, "ä¼‘è·è€…å‰²å½“", "ä¼‘è·è€…ã«å‰²å½“ä¸­ã€‚ä¿ç®¡çŠ¶æ³ã‚’ç¢ºèªã—ã€å¿…è¦ã«å¿œã˜ã¦ä¸€æ™‚å›å"
+                Case "‹xE"
+                    AddFlag flags, acts, "‹xEÒŠ„“–", "‹xEÒ‚ÉŠ„“–’†B•ÛŠÇó‹µ‚ğŠm”F‚µA•K—v‚É‰‚¶‚Äˆê‰ñû"
             End Select
             If Len(aSite) > 0 And Len(hSite) > 0 And aSite <> hSite Then
-                AddFlag flags, acts, "æ‹ ç‚¹ä¸ä¸€è‡´", "å°å¸³ã®è¨­ç½®æ‹ ç‚¹ï¼ˆ" & aSite & "ï¼‰ã¨ä½¿ç”¨è€…ã®æ‹ ç‚¹ï¼ˆ" & hSite & _
-                        "ï¼‰ãŒç•°ãªã‚‹ã€‚å®Ÿéš›ã®è¨­ç½®å ´æ‰€ã‚’ç¢ºèªã—å°å¸³ã‚’æ›´æ–°"
+                AddFlag flags, acts, "‹’“_•sˆê’v", "‘ä’ ‚Ìİ’u‹’“_i" & aSite & "j‚Æg—pÒ‚Ì‹’“_i" & hSite & _
+                        "j‚ªˆÙ‚È‚éBÀÛ‚Ìİ’uêŠ‚ğŠm”F‚µ‘ä’ ‚ğXV"
             End If
         End If
 
-        ' ã‚¤ãƒ³ãƒ™ãƒ³ãƒˆãƒªä¸Šã®æ¤œå‡ºçŠ¶æ³
+        ' ƒCƒ“ƒxƒ“ƒgƒŠã‚ÌŒŸoó‹µ
         If TryIndex(cInv, serial, k) Then
             outArr(n, 7) = inv(k, IV_HOST)
             If ToDate(inv(k, IV_LAST), d) Then
                 outArr(n, 8) = d
-                If baseDate - d > DAYS_NO_CONTACT And Trim$(CStr(asset(i, AS_KUBUN))) <> "äºˆå‚™" Then
-                    AddFlag flags, acts, "é•·æœŸæœªé€šä¿¡", "æœ€çµ‚é€šä¿¡ã‹ã‚‰" & CLng(baseDate - d) & _
-                            "æ—¥çµŒéã€‚æ‰€åœ¨ã¨ç¨¼åƒçŠ¶æ³ã‚’ä½¿ç”¨è€…ã«ç¢ºèª"
+                If baseDate - d > DAYS_NO_CONTACT And Trim$(CStr(asset(i, AS_KUBUN))) <> "—\”õ" Then
+                    AddFlag flags, acts, "’·Šú–¢’ÊM", "ÅI’ÊM‚©‚ç" & CLng(baseDate - d) & _
+                            "“úŒo‰ßBŠİ‚Æ‰Ò“­ó‹µ‚ğg—pÒ‚ÉŠm”F"
                 End If
             End If
             invUser = CStr(inv(k, IV_USER))
             If Len(invUser) > 0 And invUser <> uid Then
-                AddFlag flags, acts, "ä½¿ç”¨è€…ä¸ä¸€è‡´", "å®Ÿãƒ­ã‚°ã‚ªãƒ³ãƒ¦ãƒ¼ã‚¶ãƒ¼ï¼ˆ" & invUser & _
-                        "ï¼‰ãŒå°å¸³ã®ä½¿ç”¨è€…ã¨ç•°ãªã‚‹ã€‚å®Ÿä½¿ç”¨è€…ã‚’ç¢ºèªã—å°å¸³ã‚’æ›´æ–°"
+                AddFlag flags, acts, "g—pÒ•sˆê’v", "ÀƒƒOƒIƒ“ƒ†[ƒU[i" & invUser & _
+                        "j‚ª‘ä’ ‚Ìg—pÒ‚ÆˆÙ‚È‚éBÀg—pÒ‚ğŠm”F‚µ‘ä’ ‚ğXV"
             End If
         Else
-            AddFlag flags, acts, "æœªæ¤œå‡º", "ã‚¤ãƒ³ãƒ™ãƒ³ãƒˆãƒªã§æœªæ¤œå‡ºã€‚ç¾ç‰©ã®æ‰€åœ¨ã‚’ç¢ºèªï¼ˆç´›å¤±ãƒ»æœªèµ·å‹•ãƒ»ã‚¨ãƒ¼ã‚¸ã‚§ãƒ³ãƒˆæœªå°å…¥ã®å¯èƒ½æ€§ï¼‰"
+            AddFlag flags, acts, "–¢ŒŸo", "ƒCƒ“ƒxƒ“ƒgƒŠ‚Å–¢ŒŸoBŒ»•¨‚ÌŠİ‚ğŠm”Fi•´¸E–¢‹N“®EƒG[ƒWƒFƒ“ƒg–¢“±“ü‚Ì‰Â”\«j"
             isHigh = True
         End If
 
-        ' ãƒªãƒ¼ã‚¹æº€äº†é–“è¿‘
+        ' ƒŠ[ƒX–—¹ŠÔ‹ß
         If ToDate(asset(i, AS_LEASE), d) Then
             If d - baseDate <= DAYS_LEASE_WARN Then
-                AddFlag flags, acts, "ãƒªãƒ¼ã‚¹æº€äº†é–“è¿‘", "ãƒªãƒ¼ã‚¹æº€äº†æ—¥ " & Format$(d, "yyyy/mm/dd") & _
-                        "ã€‚è¿”å´ãƒ»å†ãƒªãƒ¼ã‚¹ãƒ»å…¥æ›¿ã‚’æ‰‹é…"
+                AddFlag flags, acts, "ƒŠ[ƒX–—¹ŠÔ‹ß", "ƒŠ[ƒX–—¹“ú " & Format$(d, "yyyy/mm/dd") & _
+                        "B•Ô‹pEÄƒŠ[ƒXE“ü‘Ö‚ğè”z"
             End If
         End If
 
         If Len(flags) = 0 Then
-            outArr(n, 9) = "æ­£å¸¸"
-            outArr(n, 10) = "ä¸è¦"
+            outArr(n, 9) = "³í"
+            outArr(n, 10) = "•s—v"
         Else
             outArr(n, 9) = flags
-            outArr(n, 10) = "è¦"
+            outArr(n, 10) = "—v"
             outArr(n, 11) = acts
-            outArr(n, 12) = IIf(isHigh, "é«˜", "ä¸­")
+            outArr(n, 12) = IIf(isHigh, "‚", "’†")
             nReq = nReq + 1
         End If
 
         If TryValue(cCmt, CStr(outArr(n, 1)) & "|" & serial, v) Then outArr(n, 13) = v
     Next i
 
-    '--- ã‚¤ãƒ³ãƒ™ãƒ³ãƒˆãƒªã«ã®ã¿å­˜åœ¨ã™ã‚‹æ©Ÿå™¨ï¼ˆå°å¸³æœªç™»éŒ²ï¼‰ ---------------------------
+    '--- ƒCƒ“ƒxƒ“ƒgƒŠ‚É‚Ì‚İ‘¶İ‚·‚é‹@Šíi‘ä’ –¢“o˜^j ---------------------------
     For k = 1 To nI
         serial = CStr(inv(k, IV_SERIAL))
         If Len(serial) > 0 Then
@@ -156,7 +156,7 @@ Public Sub MatchAndJudge(ByVal baseDate As Date)
                 AddKey cSeen, serial, k
                 n = n + 1
                 invUser = CStr(inv(k, IV_USER))
-                outArr(n, 1) = "(æœªç™»éŒ²)"
+                outArr(n, 1) = "(–¢“o˜^)"
                 outArr(n, 2) = serial
                 outArr(n, 3) = invUser
                 If TryIndex(cHR, invUser, h) Then
@@ -166,22 +166,22 @@ Public Sub MatchAndJudge(ByVal baseDate As Date)
                 End If
                 outArr(n, 7) = inv(k, IV_HOST)
                 If ToDate(inv(k, IV_LAST), d) Then outArr(n, 8) = d
-                outArr(n, 9) = "å°å¸³æœªç™»éŒ²æ©Ÿå™¨"
-                outArr(n, 10) = "è¦"
-                outArr(n, 11) = "è³‡ç”£å°å¸³ã«æœªç™»éŒ²ã®æ©Ÿå™¨ã‚’æ¤œå‡ºã€‚æ­£è¦ã®æ©Ÿå™¨ãªã‚‰å°å¸³ã¸ç™»éŒ²ã€ç§ç‰©ãƒ»ä¸æ­£æ©Ÿå™¨ãªã‚‰æ’¤å»"
-                outArr(n, 12) = "é«˜"
+                outArr(n, 9) = "‘ä’ –¢“o˜^‹@Ší"
+                outArr(n, 10) = "—v"
+                outArr(n, 11) = "‘Y‘ä’ ‚É–¢“o˜^‚Ì‹@Ší‚ğŒŸoB³‹K‚Ì‹@Ší‚È‚ç‘ä’ ‚Ö“o˜^A„•¨E•s³‹@Ší‚È‚ç“P‹"
+                outArr(n, 12) = "‚"
                 nReq = nReq + 1
-                If TryValue(cCmt, "(æœªç™»éŒ²)|" & serial, v) Then outArr(n, 13) = v
+                If TryValue(cCmt, "(–¢“o˜^)|" & serial, v) Then outArr(n, 13) = v
             End If
         End If
     Next k
 
     WriteResult wsR, outArr, n
-    WriteLog "MatchAndJudge", "å®Œäº†", "å‡ºåŠ›=" & n & "ä»¶ / å¯¾å¿œè¦=" & nReq & "ä»¶"
+    WriteLog "MatchAndJudge", "Š®—¹", "o—Í=" & n & "Œ / ‘Î‰—v=" & nReq & "Œ"
 End Sub
 
 '------------------------------------------------------------------------------
-' ç…§åˆçµæœã®æ›¸ãè¾¼ã¿ã¨æ›¸å¼è¨­å®š
+' Æ‡Œ‹‰Ê‚Ì‘‚«‚İ‚Æ‘®İ’è
 '------------------------------------------------------------------------------
 Private Sub WriteResult(ByVal ws As Worksheet, outArr() As Variant, ByVal n As Long)
     Dim rng As Range
@@ -191,16 +191,16 @@ Private Sub WriteResult(ByVal ws As Worksheet, outArr() As Variant, ByVal n As L
     If n = 0 Then Exit Sub
 
     Set rng = ws.Cells(FIRST_ROW, 1).Resize(n, RESULT_COLS)
-    rng.Columns(2).NumberFormat = "@"           ' ã‚·ãƒªã‚¢ãƒ«ã‚’æ–‡å­—åˆ—ã®ã¾ã¾ä¿æŒ
+    rng.Columns(2).NumberFormat = "@"           ' ƒVƒŠƒAƒ‹‚ğ•¶š—ñ‚Ì‚Ü‚Ü•Û
     rng.Columns(3).NumberFormat = "@"
     rng.Value = outArr
     FormatBody rng
     rng.Columns(8).NumberFormat = "yyyy/mm/dd"
     rng.Columns(10).HorizontalAlignment = xlCenter
     rng.Columns(12).HorizontalAlignment = xlCenter
-    rng.Columns(13).Interior.Color = RGB(255, 242, 204)    ' æ‹…å½“è€…ã‚³ãƒ¡ãƒ³ãƒˆï¼ˆæ‰‹å…¥åŠ›æ¬„ï¼‰
+    rng.Columns(13).Interior.Color = RGB(255, 242, 204)    ' ’S“–ÒƒRƒƒ“ƒgiè“ü—Í—“j
     For r = 1 To n
-        If CStr(outArr(r, 10)) = "è¦" Then
+        If CStr(outArr(r, 10)) = "—v" Then
             rng.Cells(r, 9).Resize(1, 4).Interior.Color = RGB(252, 228, 214)
         End If
     Next r
@@ -208,7 +208,7 @@ Private Sub WriteResult(ByVal ws As Worksheet, outArr() As Variant, ByVal n As L
 End Sub
 
 '------------------------------------------------------------------------------
-' å€¤ã‚’æ—¥ä»˜ã¨ã—ã¦è§£é‡ˆã§ãã‚Œã° d ã«è¨­å®šã—ã¦ True
+' ’l‚ğ“ú•t‚Æ‚µ‚Ä‰ğß‚Å‚«‚ê‚Î d ‚Éİ’è‚µ‚Ä True
 '------------------------------------------------------------------------------
 Private Function ToDate(ByVal v As Variant, ByRef d As Date) As Boolean
     If IsEmpty(v) Or IsError(v) Then Exit Function
@@ -227,7 +227,7 @@ Private Function ToDate(ByVal v As Variant, ByRef d As Date) As Boolean
 End Function
 
 '------------------------------------------------------------------------------
-' FIRST_ROW ä»¥é™ã€1ï½nCols åˆ—ã‚’é…åˆ—ã§èª­ã¿è¾¼ã‚€ï¼ˆãƒ‡ãƒ¼ã‚¿ãªã—ã¯1è¡Œã®ç©ºé…åˆ—ï¼‰
+' FIRST_ROW ˆÈ~A1`nCols —ñ‚ğ”z—ñ‚Å“Ç‚İ‚Şiƒf[ƒ^‚È‚µ‚Í1s‚Ì‹ó”z—ñj
 '------------------------------------------------------------------------------
 Public Function ReadBlock(ByVal ws As Worksheet, ByVal nCols As Long) As Variant
     Dim lr As Long
@@ -242,7 +242,7 @@ Public Function ReadBlock(ByVal ws As Worksheet, ByVal nCols As Long) As Variant
 End Function
 
 '------------------------------------------------------------------------------
-' é…åˆ—ã®è¡Œæ•°ï¼ˆç©ºãƒ‡ãƒ¼ã‚¿ã‚’è¡¨ã™1è¡Œé…åˆ—ã¯0ï¼‰
+' ”z—ñ‚Ìs”i‹óƒf[ƒ^‚ğ•\‚·1s”z—ñ‚Í0j
 '------------------------------------------------------------------------------
 Public Function RowsOf(ByRef v As Variant) As Long
     RowsOf = UBound(v, 1)
@@ -252,7 +252,7 @@ Public Function RowsOf(ByRef v As Variant) As Long
 End Function
 
 '------------------------------------------------------------------------------
-' æŒ‡å®šåˆ—ã‚’ã‚­ãƒ¼ã€è¡Œç•ªå·ã‚’å€¤ã¨ã™ã‚‹ç´¢å¼•ã‚’ä½œæˆï¼ˆç©ºã‚­ãƒ¼ãƒ»é‡è¤‡ã‚­ãƒ¼ã¯ç™»éŒ²ã—ãªã„ï¼‰
+' w’è—ñ‚ğƒL[As”Ô†‚ğ’l‚Æ‚·‚éõˆø‚ğì¬i‹óƒL[Ed•¡ƒL[‚Í“o˜^‚µ‚È‚¢j
 '------------------------------------------------------------------------------
 Private Sub BuildIndex(ByVal c As Collection, ByRef v As Variant, ByVal keyCol As Long)
     Dim r As Long
@@ -287,15 +287,15 @@ NotFound:
 End Function
 
 '------------------------------------------------------------------------------
-' æ³¨æ„äº‹é …ï¼ˆ / åŒºåˆ‡ã‚Šï¼‰ã¨å¯¾å¿œæ¡ˆï¼ˆï¼›åŒºåˆ‡ã‚Šï¼‰ã‚’åŒã˜é †åºã§è¿½åŠ 
+' ’ˆÓ–€i / ‹æØ‚èj‚Æ‘Î‰ˆÄiG‹æØ‚èj‚ğ“¯‚¶‡˜‚Å’Ç‰Á
 '------------------------------------------------------------------------------
 Private Sub AddFlag(ByRef flags As String, ByRef acts As String, ByVal f As String, ByVal a As String)
     If Len(flags) = 0 Then flags = f Else flags = flags & " / " & f
-    If Len(acts) = 0 Then acts = a Else acts = acts & "ï¼›" & a
+    If Len(acts) = 0 Then acts = a Else acts = acts & "G" & a
 End Sub
 
 '------------------------------------------------------------------------------
-' ãƒ‡ãƒ¼ã‚¿é ˜åŸŸï¼ˆFIRST_ROWï½æœ€çµ‚è¡Œã€1ï½nCols åˆ—ï¼‰ã®å€¤ãƒ»å¡—ã‚Šãƒ»ç½«ç·šã‚’æ¶ˆå»
+' ƒf[ƒ^—ÌˆæiFIRST_ROW`ÅIsA1`nCols —ñj‚Ì’lE“h‚èEŒrü‚ğÁ‹
 '------------------------------------------------------------------------------
 Public Sub ClearBody(ByVal ws As Worksheet, ByVal nCols As Long)
     Dim lr As Long
@@ -309,7 +309,7 @@ Public Sub ClearBody(ByVal ws As Worksheet, ByVal nCols As Long)
 End Sub
 
 '------------------------------------------------------------------------------
-' è¡¨æœ¬æ–‡ã®å…±é€šæ›¸å¼ï¼ˆè–„ã„ã‚°ãƒ¬ãƒ¼ç½«ç·šãƒ»Meiryo UIãƒ»ä¸Šæƒãˆãƒ»æŠ˜ã‚Šè¿”ã—ï¼‰
+' •\–{•¶‚Ì‹¤’Ê‘®i”–‚¢ƒOƒŒ[ŒrüEMeiryo UIEã‘µ‚¦EÜ‚è•Ô‚µj
 '------------------------------------------------------------------------------
 Public Sub FormatBody(ByVal rng As Range)
     With rng.Borders

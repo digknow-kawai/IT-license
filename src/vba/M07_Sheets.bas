@@ -1,59 +1,59 @@
 Attribute VB_Name = "M07_Sheets"
 Option Explicit
 '==============================================================================
-' 出力シートの自動生成
-'   対象シートがなければ、見出し・列幅・書式を設定して新規作成します。
-'   既存シートはそのまま使用します（データ行のクリアは各処理側で行う）。
+' �o�̓V�[�g�̎�������
+'   �ΏۃV�[�g���Ȃ���΁A���o���E�񕝁E������ݒ肵�ĐV�K�쐬���܂��B
+'   �����V�[�g�͂��̂܂܎g�p���܂��i�f�[�^�s�̃N���A�͊e�������ōs���j�B
 '==============================================================================
 
 Public Function ResultSheet() As Worksheet
     Set ResultSheet = EnsureSheet(SH_RESULT, _
-        "OUT_照合結果（① で自動生成）", _
-        "黄色の「担当者コメント」は手入力欄です。「除外」で始まる行は確認依頼の対象外になります。①を再実行してもコメントは引き継がれます。", _
-        Array("資産番号", "シリアル", "使用者社員番号", "使用者氏名", "所属", "拠点", _
-              "検出ホスト名", "最終通信日", "判定（差異区分）", "対応要否", "対応案", "優先度", "担当者コメント"), _
+        "OUT_�ƍ����ʁi�@ �Ŏ��������j", _
+        "���F�́u�S���҃R�����g�v�͎���͗��ł��B�u���O�v�Ŏn�܂�s�͊m�F�˗��̑ΏۊO�ɂȂ�܂��B�@���Ď��s���Ă��R�����g�͈����p����܂��B", _
+        Array("���Y�ԍ�", "�V���A��", "�g�p�ҎЈ��ԍ�", "�g�p�Ҏ���", "����", "���_", _
+              "���o�z�X�g��", "�ŏI�ʐM��", "����i���ً敪�j", "�Ή��v��", "�Ή���", "�D��x", "�S���҃R�����g"), _
         Array(11, 14, 11, 12, 22, 10, 14, 11, 26, 7, 46, 7, 28), _
         RGB(112, 173, 71))
 End Function
 
 Public Function LicenseSheet() As Worksheet
     Set LicenseSheet = EnsureSheet(SH_LICOUT, _
-        "OUT_ライセンス過不足（① で自動生成・数式で集計）", _
-        "余剰＝保有数の20%以上が未使用（仮置き基準）。保有数・契約満了日・単価は IN_ライセンス契約、利用数は IN_ソフト利用実績 を参照。", _
-        Array("ソフトウェア名", "保有数", "利用数", "過不足", "判定", "契約満了日", "満了まで(日)", "不足時の追加費用目安(円)"), _
+        "OUT_���C�Z���X�ߕs���i�@ �Ŏ��������E�����ŏW�v�j", _
+        "�]�聁�ۗL����20%�ȏオ���g�p�i���u����j�B�ۗL���E�_�񖞗����E�P���� IN_���C�Z���X�_��A���p���� IN_�\�t�g���p���� ���Q�ƁB", _
+        Array("�\�t�g�E�F�A��", "�ۗL��", "���p��", "�ߕs��", "����", "�_�񖞗���", "�����܂�(��)", "�s�����̒ǉ���p�ڈ�(�~)"), _
         Array(32, 9, 9, 9, 10, 12, 12, 22), _
         RGB(112, 173, 71))
 End Function
 
 Public Function RequestSheet() As Worksheet
     Set RequestSheet = EnsureSheet(SH_REQ, _
-        "OUT_部門別確認依頼（② で自動生成）", _
-        "所属長へ送付し、黄色の回答欄（部門回答・回答日）の記入を依頼してください。", _
-        Array("所属", "資産番号", "使用者氏名", "確認事項", "依頼内容", "回答期限", "部門回答", "回答日"), _
+        "OUT_����ʊm�F�˗��i�A �Ŏ��������j", _
+        "�������֑��t���A���F�̉񓚗��i����񓚁E�񓚓��j�̋L�����˗����Ă��������B", _
+        Array("����", "���Y�ԍ�", "�g�p�Ҏ���", "�m�F����", "�˗����e", "�񓚊���", "�����", "�񓚓�"), _
         Array(30, 10, 13, 26, 36, 12, 24, 12), _
         RGB(112, 173, 71))
 End Function
 
 Public Function SummarySheet() As Worksheet
     Set SummarySheet = EnsureSheet(SH_SUMMARY, _
-        "OUT_サマリ（① で自動生成・課長報告用）", _
+        "OUT_�T�}���i�@ �Ŏ��������E�ے��񍐗p�j", _
         "", _
-        Array("差異区分", "件数", "備考"), _
+        Array("���ً敪", "����", "���l"), _
         Array(30, 12, 32), _
         RGB(112, 173, 71))
 End Function
 
 Public Function LogSheet() As Worksheet
     Set LogSheet = EnsureSheet(SH_LOG, _
-        "LOG_実行ログ（自動生成・自動追記）", _
+        "LOG_���s���O�i���������E�����ǋL�j", _
         "", _
-        Array("日時", "実行者", "処理", "結果", "メッセージ"), _
+        Array("����", "���s��", "����", "����", "���b�Z�[�W"), _
         Array(18, 14, 22, 10, 70), _
         RGB(165, 165, 165))
 End Function
 
 '------------------------------------------------------------------------------
-' ThisWorkbook に指定名のワークシートがあるか
+' ThisWorkbook �Ɏw�薼�̃��[�N�V�[�g�����邩
 '------------------------------------------------------------------------------
 Public Function SheetExists(ByVal nm As String) As Boolean
     Dim ws As Worksheet
@@ -66,7 +66,7 @@ Public Function SheetExists(ByVal nm As String) As Boolean
 End Function
 
 '------------------------------------------------------------------------------
-' シートがなければ作成して初期設定し、あれば既存シートを返す
+' �V�[�g���Ȃ���΍쐬���ď����ݒ肵�A����Ί����V�[�g��Ԃ�
 '------------------------------------------------------------------------------
 Private Function EnsureSheet(ByVal nm As String, ByVal ttl As String, ByVal subTtl As String, _
                              ByVal headers As Variant, ByVal widths As Variant, _
@@ -83,7 +83,7 @@ Private Function EnsureSheet(ByVal nm As String, ByVal ttl As String, ByVal subT
 
     Set prevSheet = ActiveSheet
     If nm <> SH_LOG And SheetExists(SH_LOG) Then
-        Set ws = ThisWorkbook.Worksheets.Add(Before:=ThisWorkbook.Worksheets(SH_LOG))   ' ログは常に末尾
+        Set ws = ThisWorkbook.Worksheets.Add(Before:=ThisWorkbook.Worksheets(SH_LOG))   ' ���O�͏�ɖ���
     Else
         Set ws = ThisWorkbook.Worksheets.Add(After:=ThisWorkbook.Worksheets(ThisWorkbook.Worksheets.Count))
     End If
@@ -131,12 +131,12 @@ Private Function EnsureSheet(ByVal nm As String, ByVal ttl As String, ByVal subT
     prevSheet.Activate
     On Error GoTo 0
 
-    If nm <> SH_LOG Then WriteLog "EnsureSheet", "作成", "シート「" & nm & "」を新規作成"
+    If nm <> SH_LOG Then WriteLog "EnsureSheet", "�쐬", "�V�[�g�u" & nm & "�v��V�K�쐬"
     Set EnsureSheet = ws
 End Function
 
 '------------------------------------------------------------------------------
-' 見出し行～データ最終行にオートフィルターを掛け直す（データ書込後に呼び出し）
+' ���o���s�`�f�[�^�ŏI�s�ɃI�[�g�t�B���^�[���|�������i�f�[�^������ɌĂяo���j
 '------------------------------------------------------------------------------
 Public Sub RefreshFilter(ByVal ws As Worksheet, ByVal nCols As Long)
     Dim lr As Long

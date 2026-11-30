@@ -1,60 +1,60 @@
 Attribute VB_Name = "M00_Main"
 Option Explicit
 '==============================================================================
-' ITè³‡ç”£ãƒ»ãƒ©ã‚¤ã‚»ãƒ³ã‚¹ å®šæœŸæ£šå¸ ç…§åˆãƒ„ãƒ¼ãƒ« ï¼ ãƒ¡ã‚¤ãƒ³
+' IT‘YEƒ‰ƒCƒZƒ“ƒX ’èŠú’I‰µ Æ‡ƒc[ƒ‹ | ƒƒCƒ“
 '
-'  æ‰‹é †1 : Main_RunInventory
-'          ã‚¤ãƒ³ãƒ—ãƒƒãƒˆExcelå–è¾¼ â†’ IDæ­£è¦åŒ– â†’ ç…§åˆãƒ»å·®ç•°åˆ¤å®š â†’ ãƒ©ã‚¤ã‚»ãƒ³ã‚¹é›†è¨ˆ â†’ ã‚µãƒãƒªä½œæˆ
-'  ï¼ˆæ‹…å½“è€…ãƒ¬ãƒ“ãƒ¥ãƒ¼ï¼šOUT_ç…§åˆçµæœ ã®ã€Œè¦ã€è¡Œã‚’ç¢ºèªã—ã€å¯¾è±¡å¤–ã¯æ‹…å½“è€…ã‚³ãƒ¡ãƒ³ãƒˆã«ã€Œé™¤å¤–ã€ã¨è¨˜å…¥ï¼‰
-'  æ‰‹é †2 : Step2_ExportRequests
-'          éƒ¨é–€åˆ¥ç¢ºèªä¾é ¼ã®ä½œæˆ â†’ å®Ÿè¡Œãƒ­ã‚°è¨˜éŒ² â†’ ãƒ–ãƒƒã‚¯ã®ä¿ç®¡ã‚³ãƒ”ãƒ¼ä½œæˆ
+'  è‡1 : Main_RunInventory
+'          ƒCƒ“ƒvƒbƒgExcelæ ¨ ID³‹K‰» ¨ Æ‡E·ˆÙ”»’è ¨ ƒ‰ƒCƒZƒ“ƒXWŒv ¨ ƒTƒ}ƒŠì¬
+'  i’S“–ÒƒŒƒrƒ…[FOUT_Æ‡Œ‹‰Ê ‚Ìu—vvs‚ğŠm”F‚µA‘ÎÛŠO‚Í’S“–ÒƒRƒƒ“ƒg‚ÉuœŠOv‚Æ‹L“üj
+'  è‡2 : Step2_ExportRequests
+'          •”–å•ÊŠm”FˆË—Š‚Ìì¬ ¨ ÀsƒƒO‹L˜^ ¨ ƒuƒbƒN‚Ì•ÛŠÇƒRƒs[ì¬
 '
-'  â€» OUT_ / LOG_ ã§å§‹ã¾ã‚‹ã‚·ãƒ¼ãƒˆã¯ã€å­˜åœ¨ã—ãªã„å ´åˆã«è‡ªå‹•ç”Ÿæˆã—ã¾ã™ã€‚
+'  ¦ OUT_ / LOG_ ‚Ån‚Ü‚éƒV[ƒg‚ÍA‘¶İ‚µ‚È‚¢ê‡‚É©“®¶¬‚µ‚Ü‚·B
 '==============================================================================
 
-'--- ã‚·ãƒ¼ãƒˆå -----------------------------------------------------------------
-Public Const SH_COVER As String = "00_è¡¨ç´™"
-Public Const SH_HR As String = "IN_äººäº‹ãƒã‚¹ã‚¿"
-Public Const SH_ASSET As String = "IN_è³‡ç”£å°å¸³"
-Public Const SH_INV As String = "IN_ã‚¤ãƒ³ãƒ™ãƒ³ãƒˆãƒª"
-Public Const SH_LIC As String = "IN_ãƒ©ã‚¤ã‚»ãƒ³ã‚¹å¥‘ç´„"
-Public Const SH_USE As String = "IN_ã‚½ãƒ•ãƒˆåˆ©ç”¨å®Ÿç¸¾"
-Public Const SH_RESULT As String = "OUT_ç…§åˆçµæœ"
-Public Const SH_LICOUT As String = "OUT_ãƒ©ã‚¤ã‚»ãƒ³ã‚¹éä¸è¶³"
-Public Const SH_REQ As String = "OUT_éƒ¨é–€åˆ¥ç¢ºèªä¾é ¼"
-Public Const SH_SUMMARY As String = "OUT_ã‚µãƒãƒª"
-Public Const SH_LOG As String = "LOG_å®Ÿè¡Œãƒ­ã‚°"
+'--- ƒV[ƒg–¼ -----------------------------------------------------------------
+Public Const SH_COVER As String = "00_•\†"
+Public Const SH_HR As String = "IN_l–ƒ}ƒXƒ^"
+Public Const SH_ASSET As String = "IN_‘Y‘ä’ "
+Public Const SH_INV As String = "IN_ƒCƒ“ƒxƒ“ƒgƒŠ"
+Public Const SH_LIC As String = "IN_ƒ‰ƒCƒZƒ“ƒXŒ_–ñ"
+Public Const SH_USE As String = "IN_ƒ\ƒtƒg—˜—pÀÑ"
+Public Const SH_RESULT As String = "OUT_Æ‡Œ‹‰Ê"
+Public Const SH_LICOUT As String = "OUT_ƒ‰ƒCƒZƒ“ƒX‰ß•s‘«"
+Public Const SH_REQ As String = "OUT_•”–å•ÊŠm”FˆË—Š"
+Public Const SH_SUMMARY As String = "OUT_ƒTƒ}ƒŠ"
+Public Const SH_LOG As String = "LOG_ÀsƒƒO"
 
-'--- è¡¨ã®åŸºæº–ä½ç½® -------------------------------------------------------------
-Public Const HEADER_ROW As Long = 4          ' è¦‹å‡ºã—è¡Œ
-Public Const FIRST_ROW As Long = 5           ' ãƒ‡ãƒ¼ã‚¿é–‹å§‹è¡Œ
-Public Const BASE_DATE_CELL As String = "B7" ' è¡¨ç´™ã®æ£šå¸åŸºæº–æ—¥ã‚»ãƒ«
+'--- •\‚ÌŠî€ˆÊ’u -------------------------------------------------------------
+Public Const HEADER_ROW As Long = 4          ' Œ©o‚µs
+Public Const FIRST_ROW As Long = 5           ' ƒf[ƒ^ŠJns
+Public Const BASE_DATE_CELL As String = "B7" ' •\†‚Ì’I‰µŠî€“úƒZƒ‹
 
-'--- ç‹¬è‡ªã‚¨ãƒ©ãƒ¼ç•ªå·ã®åŸºç‚¹ï¼ˆvbObjectError ã¨åŒã˜å€¤ï¼‰ ------------------------
+'--- “Æ©ƒGƒ‰[”Ô†‚ÌŠî“_ivbObjectError ‚Æ“¯‚¶’lj ------------------------
 Public Const ERR_BASE As Long = &H80040000
 
-'--- å›³å½¢ç”¨ã®å®šæ•°ï¼ˆOffice ãƒ©ã‚¤ãƒ–ãƒ©ãƒªå‚ç…§ã«ä¾å­˜ã—ãªã„ã‚ˆã†å€¤ã§å®šç¾©ï¼‰ -----------
+'--- }Œ`—p‚Ì’è”iOffice ƒ‰ƒCƒuƒ‰ƒŠQÆ‚ÉˆË‘¶‚µ‚È‚¢‚æ‚¤’l‚Å’è‹`j -----------
 Private Const SHAPE_ROUNDED_RECT As Long = 5   ' msoShapeRoundedRectangle
 Private Const MSO_FALSE As Long = 0            ' msoFalse
 
 '------------------------------------------------------------------------------
-' æ‰‹é †1ï¼šç…§åˆã‚’å®Ÿè¡Œï¼ˆè¡¨ç´™ãƒœã‚¿ãƒ³â‘ ï¼‰
+' è‡1FÆ‡‚ğÀsi•\†ƒ{ƒ^ƒ“‡@j
 '------------------------------------------------------------------------------
 Public Sub Main_RunInventory()
     RunStep1 False, ""
 End Sub
 
 '------------------------------------------------------------------------------
-' æ‰‹é †2ï¼šç¢ºèªä¾é ¼ã‚’ä½œæˆï¼ˆè¡¨ç´™ãƒœã‚¿ãƒ³â‘¡ï¼‰
+' è‡2FŠm”FˆË—Š‚ğì¬i•\†ƒ{ƒ^ƒ“‡Aj
 '------------------------------------------------------------------------------
 Public Sub Step2_ExportRequests()
     RunStep2 False
 End Sub
 
 '------------------------------------------------------------------------------
-' æ‰‹é †1 æœ¬ä½“
-'   silent    : True ã®å ´åˆã€ã“ã®ãƒ¡ã‚½ãƒƒãƒ‰ã‹ã‚‰ã®ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’è¡¨ç¤ºã—ãªã„
-'   inputPath : å–ã‚Šè¾¼ã‚€ã‚¤ãƒ³ãƒ—ãƒƒãƒˆExcelã®ãƒ‘ã‚¹ï¼ˆç©ºã®å ´åˆã¯ ImportAndNormalize ã®å‹•ä½œã«å¾“ã†ï¼‰
+' è‡1 –{‘Ì
+'   silent    : True ‚Ìê‡A‚±‚Ìƒƒ\ƒbƒh‚©‚ç‚ÌƒƒbƒZ[ƒW‚ğ•\¦‚µ‚È‚¢
+'   inputPath : æ‚è‚ŞƒCƒ“ƒvƒbƒgExcel‚ÌƒpƒXi‹ó‚Ìê‡‚Í ImportAndNormalize ‚Ì“®ì‚É]‚¤j
 '------------------------------------------------------------------------------
 Public Sub RunStep1(Optional ByVal silent As Boolean = False, Optional ByVal inputPath As String = "")
     Dim baseDate As Date
@@ -63,7 +63,7 @@ Public Sub RunStep1(Optional ByVal silent As Boolean = False, Optional ByVal inp
     On Error GoTo EH
     baseDate = GetBaseDate()
     Application.ScreenUpdating = False
-    WriteLog "Main_RunInventory", "é–‹å§‹", "åŸºæº–æ—¥=" & Format$(baseDate, "yyyy/mm/dd")
+    WriteLog "Main_RunInventory", "ŠJn", "Šî€“ú=" & Format$(baseDate, "yyyy/mm/dd")
 
     If Not ImportAndNormalize(silent, inputPath) Then
         Application.ScreenUpdating = True
@@ -80,26 +80,26 @@ Public Sub RunStep1(Optional ByVal silent As Boolean = False, Optional ByVal inp
     On Error GoTo 0
 
     If Not silent Then
-        MsgBox "ç…§åˆãŒå®Œäº†ã—ã¾ã—ãŸã€‚" & vbLf & vbLf & _
-               "ã€Œ" & SH_RESULT & "ã€ã§å¯¾å¿œè¦å¦ãŒã€Œè¦ã€ã®è¡Œã‚’ç¢ºèªã—ã¦ãã ã•ã„ã€‚" & vbLf & _
-               "ç¢ºèªä¾é ¼ã®å¯¾è±¡å¤–ã¨ã™ã‚‹è¡Œã¯ã€æ‹…å½“è€…ã‚³ãƒ¡ãƒ³ãƒˆï¼ˆé»„è‰²ã®åˆ—ï¼‰ã«ã€Œé™¤å¤–ã€ã¨è¨˜å…¥ã—ã¾ã™ã€‚" & vbLf & vbLf & _
-               "ç¢ºèªãŒæ¸ˆã‚“ã ã‚‰ã€è¡¨ç´™ã®ã€Œâ‘¡ ç¢ºèªä¾é ¼ã‚’ä½œæˆã€ã‚’å®Ÿè¡Œã—ã¦ãã ã•ã„ã€‚", _
-               vbInformation, "â‘  ç…§åˆã‚’å®Ÿè¡Œ"
+        MsgBox "Æ‡‚ªŠ®—¹‚µ‚Ü‚µ‚½B" & vbLf & vbLf & _
+               "u" & SH_RESULT & "v‚Å‘Î‰—v”Û‚ªu—vv‚Ìs‚ğŠm”F‚µ‚Ä‚­‚¾‚³‚¢B" & vbLf & _
+               "Šm”FˆË—Š‚Ì‘ÎÛŠO‚Æ‚·‚és‚ÍA’S“–ÒƒRƒƒ“ƒgi‰©F‚Ì—ñj‚ÉuœŠOv‚Æ‹L“ü‚µ‚Ü‚·B" & vbLf & vbLf & _
+               "Šm”F‚ªÏ‚ñ‚¾‚çA•\†‚Ìu‡A Šm”FˆË—Š‚ğì¬v‚ğÀs‚µ‚Ä‚­‚¾‚³‚¢B", _
+               vbInformation, "‡@ Æ‡‚ğÀs"
     End If
     Exit Sub
 
 EH:
     errMsg = Err.Description
     Application.ScreenUpdating = True
-    WriteLog "Main_RunInventory", "ã‚¨ãƒ©ãƒ¼", errMsg
+    WriteLog "Main_RunInventory", "ƒGƒ‰[", errMsg
     If Not silent Then
-        MsgBox "å‡¦ç†ã‚’ä¸­æ–­ã—ã¾ã—ãŸã€‚" & vbLf & vbLf & errMsg, vbExclamation, "â‘  ç…§åˆã‚’å®Ÿè¡Œ"
+        MsgBox "ˆ—‚ğ’†’f‚µ‚Ü‚µ‚½B" & vbLf & vbLf & errMsg, vbExclamation, "‡@ Æ‡‚ğÀs"
     End If
 End Sub
 
 '------------------------------------------------------------------------------
-' æ‰‹é †2 æœ¬ä½“
-'   silent : True ã®å ´åˆã€å®Œäº†ãƒ»ã‚¨ãƒ©ãƒ¼ã®ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’è¡¨ç¤ºã—ãªã„
+' è‡2 –{‘Ì
+'   silent : True ‚Ìê‡AŠ®—¹EƒGƒ‰[‚ÌƒƒbƒZ[ƒW‚ğ•\¦‚µ‚È‚¢
 '------------------------------------------------------------------------------
 Public Sub RunStep2(Optional ByVal silent As Boolean = False)
     Dim baseDate As Date
@@ -108,7 +108,7 @@ Public Sub RunStep2(Optional ByVal silent As Boolean = False)
 
     On Error GoTo EH
     If Not SheetExists(SH_RESULT) Then
-        Err.Raise ERR_BASE + 10, , "ã€Œ" & SH_RESULT & "ã€ãŒã‚ã‚Šã¾ã›ã‚“ã€‚å…ˆã«ã€Œâ‘  ç…§åˆã‚’å®Ÿè¡Œã€ã‚’å®Ÿè¡Œã—ã¦ãã ã•ã„ã€‚"
+        Err.Raise ERR_BASE + 10, , "u" & SH_RESULT & "v‚ª‚ ‚è‚Ü‚¹‚ñBæ‚Éu‡@ Æ‡‚ğÀsv‚ğÀs‚µ‚Ä‚­‚¾‚³‚¢B"
     End If
 
     Application.ScreenUpdating = False
@@ -122,37 +122,37 @@ Public Sub RunStep2(Optional ByVal silent As Boolean = False)
     On Error GoTo 0
 
     If Not silent Then
-        MsgBox "éƒ¨é–€åˆ¥ç¢ºèªä¾é ¼ã‚’ä½œæˆã—ã¾ã—ãŸï¼ˆ" & n & " ä»¶ï¼‰ã€‚" & vbLf & vbLf & _
-               "ã€Œ" & SH_REQ & "ã€ã‚’æ‰€å±é•·ã¸é€ä»˜ã—ã€é»„è‰²ã®å›ç­”æ¬„ã¸ã®è¨˜å…¥ã‚’ä¾é ¼ã—ã¦ãã ã•ã„ã€‚", _
-               vbInformation, "â‘¡ ç¢ºèªä¾é ¼ã‚’ä½œæˆ"
+        MsgBox "•”–å•ÊŠm”FˆË—Š‚ğì¬‚µ‚Ü‚µ‚½i" & n & " ŒjB" & vbLf & vbLf & _
+               "u" & SH_REQ & "v‚ğŠ‘®’·‚Ö‘—•t‚µA‰©F‚Ì‰ñ“š—“‚Ö‚Ì‹L“ü‚ğˆË—Š‚µ‚Ä‚­‚¾‚³‚¢B", _
+               vbInformation, "‡A Šm”FˆË—Š‚ğì¬"
     End If
     Exit Sub
 
 EH:
     errMsg = Err.Description
     Application.ScreenUpdating = True
-    WriteLog "Step2_ExportRequests", "ã‚¨ãƒ©ãƒ¼", errMsg
+    WriteLog "Step2_ExportRequests", "ƒGƒ‰[", errMsg
     If Not silent Then
-        MsgBox "å‡¦ç†ã‚’ä¸­æ–­ã—ã¾ã—ãŸã€‚" & vbLf & vbLf & errMsg, vbExclamation, "â‘¡ ç¢ºèªä¾é ¼ã‚’ä½œæˆ"
+        MsgBox "ˆ—‚ğ’†’f‚µ‚Ü‚µ‚½B" & vbLf & vbLf & errMsg, vbExclamation, "‡A Šm”FˆË—Š‚ğì¬"
     End If
 End Sub
 
 '------------------------------------------------------------------------------
-' è¡¨ç´™ã®æ£šå¸åŸºæº–æ—¥ã‚’å–å¾—ï¼ˆæ—¥ä»˜ã§ãªã‘ã‚Œã°ã‚¨ãƒ©ãƒ¼ï¼‰
+' •\†‚Ì’I‰µŠî€“ú‚ğæ“¾i“ú•t‚Å‚È‚¯‚ê‚ÎƒGƒ‰[j
 '------------------------------------------------------------------------------
 Public Function GetBaseDate() As Date
     Dim v As Variant
     v = ThisWorkbook.Worksheets(SH_COVER).Range(BASE_DATE_CELL).Value
     If IsEmpty(v) Or Not IsDate(v) Then
-        Err.Raise ERR_BASE + 1, , "ã€Œ" & SH_COVER & "ã€ã® " & BASE_DATE_CELL & _
-                  " ã«æ£šå¸åŸºæº–æ—¥ã‚’æ—¥ä»˜ã§å…¥åŠ›ã—ã¦ãã ã•ã„ã€‚"
+        Err.Raise ERR_BASE + 1, , "u" & SH_COVER & "v‚Ì " & BASE_DATE_CELL & _
+                  " ‚É’I‰µŠî€“ú‚ğ“ú•t‚Å“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B"
     End If
     GetBaseDate = CDate(v)
 End Function
 
 '------------------------------------------------------------------------------
-' 1åˆ—ç›®ã‚’ HEADER_ROW ã®æ¬¡è¡Œã‹ã‚‰ä¸‹ã¸èª¿ã¹ã€é€£ç¶šã—ã¦å€¤ãŒã‚ã‚‹æœ€çµ‚è¡Œã‚’è¿”ã™
-'   ï¼ˆæ¬¡è¡ŒãŒç©ºãªã‚‰ HEADER_ROW ã‚’è¿”ã™ï¼‰
+' 1—ñ–Ú‚ğ HEADER_ROW ‚ÌŸs‚©‚ç‰º‚Ö’²‚×A˜A‘±‚µ‚Ä’l‚ª‚ ‚éÅIs‚ğ•Ô‚·
+'   iŸs‚ª‹ó‚È‚ç HEADER_ROW ‚ğ•Ô‚·j
 '------------------------------------------------------------------------------
 Public Function LastRow(ByVal ws As Worksheet) As Long
     Dim r As Long
@@ -161,7 +161,7 @@ Public Function LastRow(ByVal ws As Worksheet) As Long
     Do
         v = ws.Cells(r + 1, 1).Value
         If IsError(v) Then
-            ' ã‚¨ãƒ©ãƒ¼å€¤ã‚‚ã€Œå…¥åŠ›ã‚ã‚Šã€ã¨ã—ã¦æ‰±ã†
+            ' ƒGƒ‰[’l‚àu“ü—Í‚ ‚èv‚Æ‚µ‚Äˆµ‚¤
         ElseIf Len(CStr(v)) = 0 Then
             Exit Do
         End If
@@ -171,19 +171,19 @@ Public Function LastRow(ByVal ws As Worksheet) As Long
 End Function
 
 '------------------------------------------------------------------------------
-' è¡¨ç´™ã«æ“ä½œãƒœã‚¿ãƒ³ã‚’ç”¨æ„ï¼ˆãƒ–ãƒƒã‚¯ã‚’é–‹ã„ãŸã¨ãã«å®Ÿè¡Œï¼‰
+' •\†‚É‘€ìƒ{ƒ^ƒ“‚ğ—pˆÓiƒuƒbƒN‚ğŠJ‚¢‚½‚Æ‚«‚ÉÀsj
 '------------------------------------------------------------------------------
 Public Sub EnsureButtons()
     Dim ws As Worksheet
     On Error Resume Next
     Set ws = ThisWorkbook.Worksheets(SH_COVER)
     If ws Is Nothing Then Exit Sub
-    AddButton ws, "btnRunInventory", "â‘  ç…§åˆã‚’å®Ÿè¡Œ", "Main_RunInventory", ws.Range("E7")
-    AddButton ws, "btnExportRequests", "â‘¡ ç¢ºèªä¾é ¼ã‚’ä½œæˆ", "Step2_ExportRequests", ws.Range("E9")
+    AddButton ws, "btnRunInventory", "‡@ Æ‡‚ğÀs", "Main_RunInventory", ws.Range("E7")
+    AddButton ws, "btnExportRequests", "‡A Šm”FˆË—Š‚ğì¬", "Step2_ExportRequests", ws.Range("E9")
 End Sub
 
 '------------------------------------------------------------------------------
-' åŒåã®å›³å½¢ãŒãªã‘ã‚Œã°ã€æŒ‡å®šä½ç½®ã«ãƒã‚¯ãƒ­å®Ÿè¡Œãƒœã‚¿ãƒ³ï¼ˆè§’ä¸¸å››è§’å½¢ï¼‰ã‚’ä½œæˆ
+' “¯–¼‚Ì}Œ`‚ª‚È‚¯‚ê‚ÎAw’èˆÊ’u‚Éƒ}ƒNƒÀsƒ{ƒ^ƒ“iŠpŠÛlŠpŒ`j‚ğì¬
 '------------------------------------------------------------------------------
 Private Sub AddButton(ByVal ws As Worksheet, ByVal nm As String, ByVal caption As String, _
                       ByVal macroName As String, ByVal pos As Range)

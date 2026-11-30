@@ -1,16 +1,16 @@
 Attribute VB_Name = "M05_Request"
 Option Explicit
 '==============================================================================
-' éƒ¨é–€åˆ¥ç¢ºèªä¾é ¼ã®ä½œæˆ
-'   OUT_ç…§åˆçµæœ ã®ã†ã¡å¯¾å¿œè¦å¦ãŒã€Œè¦ã€ã®è¡Œã‚’å¯¾è±¡ã¨ã—ã€æ‹…å½“è€…ã‚³ãƒ¡ãƒ³ãƒˆãŒã€Œé™¤å¤–ã€ã§
-'   å§‹ã¾ã‚‹è¡Œã‚’é™¤ã„ãŸã†ãˆã§ã€æ‰€å±é †ã« OUT_éƒ¨é–€åˆ¥ç¢ºèªä¾é ¼ ã¸å‡ºåŠ›ã—ã¾ã™ã€‚
+' •”–å•ÊŠm”FˆË—Š‚Ìì¬
+'   OUT_Æ‡Œ‹‰Ê ‚Ì‚¤‚¿‘Î‰—v”Û‚ªu—vv‚Ìs‚ğ‘ÎÛ‚Æ‚µA’S“–ÒƒRƒƒ“ƒg‚ªuœŠOv‚Å
+'   n‚Ü‚és‚ğœ‚¢‚½‚¤‚¦‚ÅAŠ‘®‡‚É OUT_•”–å•ÊŠm”FˆË—Š ‚Öo—Í‚µ‚Ü‚·B
 '==============================================================================
 
-Private Const REQ_COLS As Long = 8          ' å‡ºåŠ›åˆ—æ•°
-Private Const ANSWER_BIZDAYS As Long = 10   ' å›ç­”æœŸé™ï¼ˆåŸºæº–æ—¥ã‹ã‚‰ã®å–¶æ¥­æ—¥æ•°ãƒ»åœŸæ—¥é™¤ãï¼‰
+Private Const REQ_COLS As Long = 8          ' o—Í—ñ”
+Private Const ANSWER_BIZDAYS As Long = 10   ' ‰ñ“šŠúŒÀiŠî€“ú‚©‚ç‚Ì‰c‹Æ“ú”E“y“úœ‚­j
 
 '------------------------------------------------------------------------------
-' ç¢ºèªä¾é ¼ã‚’ä½œæˆã—ã€å‡ºåŠ›ä»¶æ•°ã‚’è¿”ã™
+' Šm”FˆË—Š‚ğì¬‚µAo—ÍŒ”‚ğ•Ô‚·
 '------------------------------------------------------------------------------
 Public Function ExportDeptRequests(ByVal baseDate As Date) As Long
     Dim ws As Worksheet
@@ -26,16 +26,16 @@ Public Function ExportDeptRequests(ByVal baseDate As Date) As Long
     res = ReadBlock(ThisWorkbook.Worksheets(SH_RESULT), 13)
     nR = RowsOf(res)
 
-    ' æŠ½å‡ºï¼š10åˆ—ç›®ï¼ã€Œè¦ã€ã‹ã¤ 13åˆ—ç›®ï¼ˆæ‹…å½“è€…ã‚³ãƒ¡ãƒ³ãƒˆï¼‰ãŒã€Œé™¤å¤–ã€ã§å§‹ã¾ã‚‰ãªã„
+    ' ’ŠoF10—ñ–Úu—vv‚©‚Â 13—ñ–Úi’S“–ÒƒRƒƒ“ƒgj‚ªuœŠOv‚Ån‚Ü‚ç‚È‚¢
     ReDim idx(1 To IIf(nR > 0, nR, 1))
     For r = 1 To nR
-        If CStr(res(r, 10)) = "è¦" And Left$(Trim$(CStr(res(r, 13))), 2) <> "é™¤å¤–" Then
+        If CStr(res(r, 10)) = "—v" And Left$(Trim$(CStr(res(r, 13))), 2) <> "œŠO" Then
             cnt = cnt + 1
             idx(cnt) = r
         End If
     Next r
 
-    ' ä¸¦ã¹æ›¿ãˆï¼šæ‰€å±ï½œè³‡ç”£ç•ªå· ã®æ˜‡é †ï¼ˆä»¶æ•°ãŒå°‘ãªã„å‰æã§æŒ¿å…¥ã‚½ãƒ¼ãƒˆï¼‰
+    ' •À‚×‘Ö‚¦FŠ‘®b‘Y”Ô† ‚Ì¸‡iŒ”‚ª­‚È‚¢‘O’ñ‚Å‘}“üƒ\[ƒgj
     For i = 2 To cnt
         t = idx(i)
         key = SortKey(res, t)
@@ -55,39 +55,39 @@ Public Function ExportDeptRequests(ByVal baseDate As Date) As Long
         ReDim outArr(1 To cnt, 1 To REQ_COLS)
         For i = 1 To cnt
             r = idx(i)
-            If Len(CStr(res(r, 5))) > 0 Then outArr(i, 1) = res(r, 5) Else outArr(i, 1) = "(æ‰€å±ä¸æ˜)"
-            outArr(i, 2) = res(r, 1)     ' è³‡ç”£ç•ªå·
-            outArr(i, 3) = res(r, 4)     ' ä½¿ç”¨è€…æ°å
-            outArr(i, 4) = res(r, 9)     ' ç¢ºèªäº‹é …ï¼ˆåˆ¤å®šï¼‰
-            outArr(i, 5) = res(r, 11)    ' ä¾é ¼å†…å®¹ï¼ˆå¯¾å¿œæ¡ˆï¼‰
-            outArr(i, 6) = due           ' å›ç­”æœŸé™
+            If Len(CStr(res(r, 5))) > 0 Then outArr(i, 1) = res(r, 5) Else outArr(i, 1) = "(Š‘®•s–¾)"
+            outArr(i, 2) = res(r, 1)     ' ‘Y”Ô†
+            outArr(i, 3) = res(r, 4)     ' g—pÒ–¼
+            outArr(i, 4) = res(r, 9)     ' Šm”F–€i”»’èj
+            outArr(i, 5) = res(r, 11)    ' ˆË—Š“à—ei‘Î‰ˆÄj
+            outArr(i, 6) = due           ' ‰ñ“šŠúŒÀ
         Next i
         Set rng = ws.Cells(FIRST_ROW, 1).Resize(cnt, REQ_COLS)
         rng.Value = outArr
         FormatBody rng
         rng.Columns(6).NumberFormat = "yyyy/mm/dd"
         rng.Columns(8).NumberFormat = "yyyy/mm/dd"
-        rng.Columns(7).Resize(, 2).Interior.Color = RGB(255, 242, 204)   ' éƒ¨é–€å›ç­”ãƒ»å›ç­”æ—¥ï¼ˆè¨˜å…¥æ¬„ï¼‰
+        rng.Columns(7).Resize(, 2).Interior.Color = RGB(255, 242, 204)   ' •”–å‰ñ“šE‰ñ“š“úi‹L“ü—“j
         RefreshFilter ws, REQ_COLS
     End If
 
-    WriteLog "ExportDeptRequests", "å®Œäº†", "ä¾é ¼=" & cnt & "ä»¶ / å›ç­”æœŸé™=" & Format$(due, "yyyy/mm/dd")
+    WriteLog "ExportDeptRequests", "Š®—¹", "ˆË—Š=" & cnt & "Œ / ‰ñ“šŠúŒÀ=" & Format$(due, "yyyy/mm/dd")
     ExportDeptRequests = cnt
 End Function
 
 '------------------------------------------------------------------------------
-' ä¸¦ã¹æ›¿ãˆã‚­ãƒ¼ï¼šæ‰€å±ï¼ˆç©ºãªã‚‰ã€Œ(æ‰€å±ä¸æ˜)ã€ï¼‰ï½œè³‡ç”£ç•ªå·
+' •À‚×‘Ö‚¦ƒL[FŠ‘®i‹ó‚È‚çu(Š‘®•s–¾)vjb‘Y”Ô†
 '------------------------------------------------------------------------------
 Private Function SortKey(ByRef res As Variant, ByVal r As Long) As String
     If Len(CStr(res(r, 5))) > 0 Then
         SortKey = CStr(res(r, 5)) & "|" & CStr(res(r, 1))
     Else
-        SortKey = "(æ‰€å±ä¸æ˜)" & "|" & CStr(res(r, 1))
+        SortKey = "(Š‘®•s–¾)" & "|" & CStr(res(r, 1))
     End If
 End Function
 
 '------------------------------------------------------------------------------
-' åœŸæ—¥ã‚’é™¤ã„ã¦ days å–¶æ¥­æ—¥é€²ã‚ãŸæ—¥ä»˜ï¼ˆç¥æ—¥ã¯è€ƒæ…®ã—ãªã„ï¼‰
+' “y“ú‚ğœ‚¢‚Ä days ‰c‹Æ“úi‚ß‚½“ú•tij“ú‚Íl—¶‚µ‚È‚¢j
 '------------------------------------------------------------------------------
 Private Function AddBizDays(ByVal d As Date, ByVal days As Long) As Date
     Dim cnt As Long

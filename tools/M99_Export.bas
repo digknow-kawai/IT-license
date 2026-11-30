@@ -1,10 +1,10 @@
 Attribute VB_Name = "M99_Export"
 Option Explicit
 '==============================================================================
-' VBAãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«ã‚’ src\vba ã¸ä¸€æ‹¬ã‚¨ã‚¯ã‚¹ãƒãƒ¼ãƒˆï¼ˆGit ç®¡ç†ç”¨ï¼‰
-'   ãƒ»ãƒ–ãƒƒã‚¯ã¯ãƒªãƒã‚¸ãƒˆãƒªç›´ä¸‹ã® tool ãƒ•ã‚©ãƒ«ãƒ€ãƒ¼ã«ç½®ãã€å‡ºåŠ›å…ˆã¯ ..\src\vba ã‚’æƒ³å®š
-'   ãƒ»äº‹å‰ã« Excel ã®ãƒˆãƒ©ã‚¹ãƒˆã‚»ãƒ³ã‚¿ãƒ¼ã§
-'     ã€ŒVBA ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ãƒˆ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ ãƒ¢ãƒ‡ãƒ«ã¸ã®ã‚¢ã‚¯ã‚»ã‚¹ã‚’ä¿¡é ¼ã™ã‚‹ã€ã‚’æœ‰åŠ¹ã«ã™ã‚‹ã“ã¨
+' VBAƒ‚ƒWƒ…[ƒ‹‚ğ src\vba ‚ÖˆêŠ‡ƒGƒNƒXƒ|[ƒgiGit ŠÇ——pj
+'   EƒuƒbƒN‚ÍƒŠƒ|ƒWƒgƒŠ’¼‰º‚Ì tool ƒtƒHƒ‹ƒ_[‚É’u‚«Ao—Íæ‚Í ..\src\vba ‚ğ‘z’è
+'   E–‘O‚É Excel ‚Ìƒgƒ‰ƒXƒgƒZƒ“ƒ^[‚Å
+'     uVBA ƒvƒƒWƒFƒNƒg ƒIƒuƒWƒFƒNƒg ƒ‚ƒfƒ‹‚Ö‚ÌƒAƒNƒZƒX‚ğM—Š‚·‚év‚ğ—LŒø‚É‚·‚é‚±‚Æ
 '==============================================================================
 
 Public Sub ExportModules()
@@ -22,10 +22,10 @@ Public Sub ExportModules()
     For Each comp In ThisWorkbook.VBProject.VBComponents
         ext = ""
         Select Case comp.Type
-            Case 1: ext = ".bas"                                     ' æ¨™æº–ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«
-            Case 2: ext = ".cls"                                     ' ã‚¯ãƒ©ã‚¹ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«
-            Case 3: ext = ".frm"                                     ' ãƒ¦ãƒ¼ã‚¶ãƒ¼ãƒ•ã‚©ãƒ¼ãƒ 
-            Case 100: If comp.CodeModule.CountOfLines > 1 Then ext = ".cls"   ' ThisWorkbook / ã‚·ãƒ¼ãƒˆ
+            Case 1: ext = ".bas"                                     ' •W€ƒ‚ƒWƒ…[ƒ‹
+            Case 2: ext = ".cls"                                     ' ƒNƒ‰ƒXƒ‚ƒWƒ…[ƒ‹
+            Case 3: ext = ".frm"                                     ' ƒ†[ƒU[ƒtƒH[ƒ€
+            Case 100: If comp.CodeModule.CountOfLines > 1 Then ext = ".cls"   ' ThisWorkbook / ƒV[ƒg
         End Select
         If Len(ext) > 0 And comp.Name <> "M99_Export" Then
             comp.Export outDir & sep & comp.Name & ext
@@ -33,5 +33,5 @@ Public Sub ExportModules()
         End If
     Next comp
 
-    MsgBox n & " ä»¶ã®ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«ã‚’ã‚¨ã‚¯ã‚¹ãƒãƒ¼ãƒˆã—ã¾ã—ãŸã€‚" & vbLf & outDir, vbInformation, "ExportModules"
+    MsgBox n & " Œ‚Ìƒ‚ƒWƒ…[ƒ‹‚ğƒGƒNƒXƒ|[ƒg‚µ‚Ü‚µ‚½B" & vbLf & outDir, vbInformation, "ExportModules"
 End Sub

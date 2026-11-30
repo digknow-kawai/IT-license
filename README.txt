@@ -1,7 +1,7 @@
-IT資産・ライセンス 定期棚卸 照合ツール VBAソース
+IT���Y�E���C�Z���X ����I�� �ƍ��c�[�� VBA�\�[�X
 
-src/vba/  … ツール本体のモジュール（Shift-JIS / CRLF。VBE の [ファイル]→[ファイルのインポート] で取込可）
-tools/    … M99_Export.bas（src/vba への一括エクスポート用）
+src/vba/  �c �c�[���{�̂̃��W���[���iShift-JIS / CRLF�BVBE �� [�t�@�C��]��[�t�@�C���̃C���|�[�g] �Ŏ捞�j
+tools/    �c M99_Export.bas�isrc/vba �ւ̈ꊇ�G�N�X�|�[�g�p�j
 
-※ ThisWorkbook.cls はインポートすると「クラスモジュール」になるため、
-   中身（Workbook_Open）を VBE の ThisWorkbook に貼り付けてください。
+�� ThisWorkbook.cls �̓C���|�[�g����Ɓu�N���X���W���[���v�ɂȂ邽�߁A
+   ���g�iWorkbook_Open�j�� VBE �� ThisWorkbook �ɓ\��t���Ă��������B

@@ -1,21 +1,21 @@
 Attribute VB_Name = "M01_Import"
 Option Explicit
 '==============================================================================
-' ã‚¤ãƒ³ãƒ—ãƒƒãƒˆExcelã®å–è¾¼ã¨æ•´å½¢
-'   ã‚¤ãƒ³ãƒ—ãƒƒãƒˆå´ã¯1è¡Œç›®ã€ãƒ„ãƒ¼ãƒ«å´ï¼ˆIN_ã‚·ãƒ¼ãƒˆï¼‰ã¯ HEADER_ROW è¡Œã‚’è¦‹å‡ºã—ã¨ã—ã¦æ‰±ã„ã€
-'   åˆ—ã®ä½ç½®ã§ã¯ãªãã€Œè¦‹å‡ºã—åã€ã§å¯¾å¿œä»˜ã‘ã¦å–ã‚Šè¾¼ã¿ã¾ã™ã€‚
-'   æˆ»ã‚Šå€¤ True ã®ã¨ãã ã‘ã€å‘¼ã³å‡ºã—å…ƒã¯å¾Œç¶šã®ç…§åˆå‡¦ç†ã¸é€²ã¿ã¾ã™ã€‚
+' ƒCƒ“ƒvƒbƒgExcel‚Ìæ‚Æ®Œ`
+'   ƒCƒ“ƒvƒbƒg‘¤‚Í1s–ÚAƒc[ƒ‹‘¤iIN_ƒV[ƒgj‚Í HEADER_ROW s‚ğŒ©o‚µ‚Æ‚µ‚Äˆµ‚¢A
+'   —ñ‚ÌˆÊ’u‚Å‚Í‚È‚­uŒ©o‚µ–¼v‚Å‘Î‰•t‚¯‚Äæ‚è‚İ‚Ü‚·B
+'   –ß‚è’l True ‚Ì‚Æ‚«‚¾‚¯AŒÄ‚Ño‚µŒ³‚ÍŒã‘±‚ÌÆ‡ˆ—‚Öi‚İ‚Ü‚·B
 '==============================================================================
 
-'--- ã‚¤ãƒ³ãƒ—ãƒƒãƒˆExcelå´ã®ã‚·ãƒ¼ãƒˆåï¼ˆãƒ„ãƒ¼ãƒ«å´ IN_ ã‚·ãƒ¼ãƒˆã¨åŒã˜é †åºï¼‰ -------------
-Private Const SRC_HR As String = "äººäº‹ãƒã‚¹ã‚¿"
-Private Const SRC_ASSET As String = "è³‡ç”£å°å¸³"
-Private Const SRC_INV As String = "ã‚¤ãƒ³ãƒ™ãƒ³ãƒˆãƒª"
-Private Const SRC_LIC As String = "ãƒ©ã‚¤ã‚»ãƒ³ã‚¹å¥‘ç´„"
-Private Const SRC_USE As String = "ã‚½ãƒ•ãƒˆåˆ©ç”¨å®Ÿç¸¾"
+'--- ƒCƒ“ƒvƒbƒgExcel‘¤‚ÌƒV[ƒg–¼iƒc[ƒ‹‘¤ IN_ ƒV[ƒg‚Æ“¯‚¶‡˜j -------------
+Private Const SRC_HR As String = "l–ƒ}ƒXƒ^"
+Private Const SRC_ASSET As String = "‘Y‘ä’ "
+Private Const SRC_INV As String = "ƒCƒ“ƒxƒ“ƒgƒŠ"
+Private Const SRC_LIC As String = "ƒ‰ƒCƒZƒ“ƒXŒ_–ñ"
+Private Const SRC_USE As String = "ƒ\ƒtƒg—˜—pÀÑ"
 
 '------------------------------------------------------------------------------
-' å–è¾¼ã¨æ­£è¦åŒ–ã€‚è³‡ç”£å°å¸³ã«ãƒ‡ãƒ¼ã‚¿ãŒã‚ã‚Šã€å®Œäº†ãƒ­ã‚°ã¾ã§è¨˜éŒ²ã§ããŸã‚‰ True
+' æ‚Æ³‹K‰»B‘Y‘ä’ ‚Éƒf[ƒ^‚ª‚ ‚èAŠ®—¹ƒƒO‚Ü‚Å‹L˜^‚Å‚«‚½‚ç True
 '------------------------------------------------------------------------------
 Public Function ImportAndNormalize(Optional ByVal silent As Boolean = False, _
                                    Optional ByVal inputPath As String = "") As Boolean
@@ -25,51 +25,51 @@ Public Function ImportAndNormalize(Optional ByVal silent As Boolean = False, _
     Dim srcInfo As String
 
     If Len(inputPath) = 0 And Not silent Then
-        ans = MsgBox("ã‚¤ãƒ³ãƒ—ãƒƒãƒˆExcelã‚’å–ã‚Šè¾¼ã¿ã¾ã™ã‹ï¼Ÿ" & vbLf & vbLf & _
-                     "[ã¯ã„]ã€€ã€€ã€€ã‚¤ãƒ³ãƒ—ãƒƒãƒˆExcelã‚’é¸æŠã—ã¦å–ã‚Šè¾¼ã‚€" & vbLf & _
-                     "[ã„ã„ãˆ]ã€€ã€€IN_ã‚·ãƒ¼ãƒˆã®ç¾åœ¨ã®ãƒ‡ãƒ¼ã‚¿ã‚’ãã®ã¾ã¾ä½¿ã†" & vbLf & _
-                     "[ã‚­ãƒ£ãƒ³ã‚»ãƒ«]ã€€å‡¦ç†ã‚’ä¸­æ­¢ã™ã‚‹", _
-                     vbYesNoCancel + vbQuestion, "â‘  ç…§åˆã‚’å®Ÿè¡Œ")
+        ans = MsgBox("ƒCƒ“ƒvƒbƒgExcel‚ğæ‚è‚İ‚Ü‚·‚©H" & vbLf & vbLf & _
+                     "[‚Í‚¢]@@@ƒCƒ“ƒvƒbƒgExcel‚ğ‘I‘ğ‚µ‚Äæ‚è‚Ş" & vbLf & _
+                     "[‚¢‚¢‚¦]@@IN_ƒV[ƒg‚ÌŒ»İ‚Ìƒf[ƒ^‚ğ‚»‚Ì‚Ü‚Üg‚¤" & vbLf & _
+                     "[ƒLƒƒƒ“ƒZƒ‹]@ˆ—‚ğ’†~‚·‚é", _
+                     vbYesNoCancel + vbQuestion, "‡@ Æ‡‚ğÀs")
         If ans = vbCancel Then Exit Function
         If ans = vbYes Then
-            f = Application.GetOpenFilename("Excelãƒ–ãƒƒã‚¯ (*.xlsx;*.xlsm;*.xls),*.xlsx;*.xlsm;*.xls", , _
-                                            "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆExcelã‚’é¸æŠ")
-            If VarType(f) = vbBoolean Then Exit Function   ' ã‚­ãƒ£ãƒ³ã‚»ãƒ«
+            f = Application.GetOpenFilename("ExcelƒuƒbƒN (*.xlsx;*.xlsm;*.xls),*.xlsx;*.xlsm;*.xls", , _
+                                            "ƒCƒ“ƒvƒbƒgExcel‚ğ‘I‘ğ")
+            If VarType(f) = vbBoolean Then Exit Function   ' ƒLƒƒƒ“ƒZƒ‹
             inputPath = CStr(f)
         End If
     End If
 
     If Len(inputPath) > 0 Then
         nSheets = ImportWorkbook(inputPath)
-        srcInfo = nSheets & "ã‚·ãƒ¼ãƒˆå–è¾¼ï¼ˆ" & FileNameOf(inputPath) & "ï¼‰"
+        srcInfo = nSheets & "ƒV[ƒgæi" & FileNameOf(inputPath) & "j"
     Else
-        srcInfo = "æ—¢å­˜ã®IN_ã‚·ãƒ¼ãƒˆã‚’ä½¿ç”¨"
+        srcInfo = "Šù‘¶‚ÌIN_ƒV[ƒg‚ğg—p"
     End If
 
     NormalizeIds
 
     If DataCount(SH_ASSET) = 0 Then
-        Err.Raise ERR_BASE + 2, , "ã€Œ" & SH_ASSET & "ã€ã«ãƒ‡ãƒ¼ã‚¿ãŒã‚ã‚Šã¾ã›ã‚“ã€‚"
+        Err.Raise ERR_BASE + 2, , "u" & SH_ASSET & "v‚Éƒf[ƒ^‚ª‚ ‚è‚Ü‚¹‚ñB"
     End If
 
-    WriteLog "ImportAndNormalize", "å®Œäº†", srcInfo & _
-             " / äººäº‹=" & DataCount(SH_HR) & _
-             " è³‡ç”£å°å¸³=" & DataCount(SH_ASSET) & _
-             " ã‚¤ãƒ³ãƒ™ãƒ³ãƒˆãƒª=" & DataCount(SH_INV) & _
-             " å¥‘ç´„=" & DataCount(SH_LIC) & _
-             " åˆ©ç”¨å®Ÿç¸¾=" & DataCount(SH_USE)
+    WriteLog "ImportAndNormalize", "Š®—¹", srcInfo & _
+             " / l–=" & DataCount(SH_HR) & _
+             " ‘Y‘ä’ =" & DataCount(SH_ASSET) & _
+             " ƒCƒ“ƒxƒ“ƒgƒŠ=" & DataCount(SH_INV) & _
+             " Œ_–ñ=" & DataCount(SH_LIC) & _
+             " —˜—pÀÑ=" & DataCount(SH_USE)
     ImportAndNormalize = True
 End Function
 
 '------------------------------------------------------------------------------
-' è¦‹å‡ºã—ã‚’é™¤ãé€£ç¶šã—ãŸãƒ‡ãƒ¼ã‚¿ä»¶æ•°ï¼ˆ1åˆ—ç›®åŸºæº–ï¼‰
+' Œ©o‚µ‚ğœ‚­˜A‘±‚µ‚½ƒf[ƒ^Œ”i1—ñ–ÚŠî€j
 '------------------------------------------------------------------------------
 Public Function DataCount(ByVal sheetName As String) As Long
     DataCount = LastRow(ThisWorkbook.Worksheets(sheetName)) - HEADER_ROW
 End Function
 
 '------------------------------------------------------------------------------
-' ã‚¤ãƒ³ãƒ—ãƒƒãƒˆExcelã‹ã‚‰5ã‚·ãƒ¼ãƒˆã‚’è¦‹å‡ºã—ã§è»¢è¨˜ã—ã€å‡¦ç†ã—ãŸã‚·ãƒ¼ãƒˆæ•°ã‚’è¿”ã™
+' ƒCƒ“ƒvƒbƒgExcel‚©‚ç5ƒV[ƒg‚ğŒ©o‚µ‚Å“]‹L‚µAˆ—‚µ‚½ƒV[ƒg”‚ğ•Ô‚·
 '------------------------------------------------------------------------------
 Private Function ImportWorkbook(ByVal path As String) As Long
     Dim wb As Workbook
@@ -100,7 +100,7 @@ EH:
 End Function
 
 '------------------------------------------------------------------------------
-' ãƒ–ãƒƒã‚¯å†…ã‹ã‚‰åå‰ä¸€è‡´ã®ãƒ¯ãƒ¼ã‚¯ã‚·ãƒ¼ãƒˆã‚’è¿”ã™ï¼ˆãªã‘ã‚Œã°ã‚¨ãƒ©ãƒ¼ï¼‰
+' ƒuƒbƒN“à‚©‚ç–¼‘Oˆê’v‚Ìƒ[ƒNƒV[ƒg‚ğ•Ô‚·i‚È‚¯‚ê‚ÎƒGƒ‰[j
 '------------------------------------------------------------------------------
 Private Function FindSheet(ByVal wb As Workbook, ByVal nm As String) As Worksheet
     Dim ws As Worksheet
@@ -110,11 +110,11 @@ Private Function FindSheet(ByVal wb As Workbook, ByVal nm As String) As Workshee
             Exit Function
         End If
     Next ws
-    Err.Raise ERR_BASE + 5, , "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆExcelã«ã‚·ãƒ¼ãƒˆã€Œ" & nm & "ã€ãŒã‚ã‚Šã¾ã›ã‚“ã€‚"
+    Err.Raise ERR_BASE + 5, , "ƒCƒ“ƒvƒbƒgExcel‚ÉƒV[ƒgu" & nm & "v‚ª‚ ‚è‚Ü‚¹‚ñB"
 End Function
 
 '------------------------------------------------------------------------------
-' è»¢è¨˜å…ƒï¼ˆ1è¡Œç›®è¦‹å‡ºã—ï¼‰â†’ è»¢è¨˜å…ˆï¼ˆHEADER_ROW è¦‹å‡ºã—ï¼‰ã¸è¦‹å‡ºã—åã§å¯¾å¿œä»˜ã‘ã¦è»¢è¨˜
+' “]‹LŒ³i1s–ÚŒ©o‚µj¨ “]‹LæiHEADER_ROW Œ©o‚µj‚ÖŒ©o‚µ–¼‚Å‘Î‰•t‚¯‚Ä“]‹L
 '------------------------------------------------------------------------------
 Private Sub CopyByHeader(ByVal src As Worksheet, ByVal dst As Worksheet)
     Dim nDst As Long, nSrc As Long, srcLast As Long, nRows As Long
@@ -124,24 +124,24 @@ Private Sub CopyByHeader(ByVal src As Worksheet, ByVal dst As Worksheet)
     Dim srcVals As Variant, tmp As Variant
     Dim outVals() As Variant
 
-    ' è»¢è¨˜å…ˆã®å¿…è¦åˆ—ï¼ˆHEADER_ROW ã‚’å·¦ã‹ã‚‰ç©ºã‚»ãƒ«ã¾ã§ï¼‰
+    ' “]‹Læ‚Ì•K—v—ñiHEADER_ROW ‚ğ¶‚©‚ç‹óƒZƒ‹‚Ü‚Åj
     Do While Len(Trim$(CStr(dst.Cells(HEADER_ROW, nDst + 1).Value))) > 0
         nDst = nDst + 1
     Loop
-    ' è»¢è¨˜å…ƒã®è¦‹å‡ºã—åˆ—æ•°ï¼ˆ1è¡Œç›®ã‚’å·¦ã‹ã‚‰ç©ºã‚»ãƒ«ã¾ã§ï¼‰
+    ' “]‹LŒ³‚ÌŒ©o‚µ—ñ”i1s–Ú‚ğ¶‚©‚ç‹óƒZƒ‹‚Ü‚Åj
     Do While Len(Trim$(CStr(src.Cells(1, nSrc + 1).Value))) > 0
         nSrc = nSrc + 1
     Loop
     If nSrc = 0 Then
-        Err.Raise ERR_BASE + 3, , "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã€Œ" & src.Name & "ã€ã®1è¡Œç›®ã«è¦‹å‡ºã—ãŒã‚ã‚Šã¾ã›ã‚“ã€‚"
+        Err.Raise ERR_BASE + 3, , "ƒCƒ“ƒvƒbƒgu" & src.Name & "v‚Ì1s–Ú‚ÉŒ©o‚µ‚ª‚ ‚è‚Ü‚¹‚ñB"
     End If
-    ' è»¢è¨˜å…ƒã®æœ€çµ‚è¡Œï¼ˆ1åˆ—ç›®ãŒé€£ç¶šã—ã¦ã„ã‚‹ç¯„å›²ï¼‰
+    ' “]‹LŒ³‚ÌÅIsi1—ñ–Ú‚ª˜A‘±‚µ‚Ä‚¢‚é”ÍˆÍj
     srcLast = 1
     Do While Len(CStr(src.Cells(srcLast + 1, 1).Value)) > 0
         srcLast = srcLast + 1
     Loop
 
-    ' è¦‹å‡ºã—ã®å¯¾å¿œä»˜ã‘
+    ' Œ©o‚µ‚Ì‘Î‰•t‚¯
     ReDim colMap(1 To nDst)
     For c = 1 To nDst
         h = Trim$(CStr(dst.Cells(HEADER_ROW, c).Value))
@@ -151,17 +151,17 @@ Private Sub CopyByHeader(ByVal src As Worksheet, ByVal dst As Worksheet)
                 Exit For
             End If
         Next j
-        If colMap(c) = 0 Then missing = missing & IIf(Len(missing) > 0, "ã€", "") & h
+        If colMap(c) = 0 Then missing = missing & IIf(Len(missing) > 0, "A", "") & h
     Next c
     If Len(missing) > 0 Then
-        Err.Raise ERR_BASE + 4, , "ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã€Œ" & src.Name & "ã€ã«å¿…è¦ãªè¦‹å‡ºã—ãŒã‚ã‚Šã¾ã›ã‚“ï¼š" & missing
+        Err.Raise ERR_BASE + 4, , "ƒCƒ“ƒvƒbƒgu" & src.Name & "v‚É•K—v‚ÈŒ©o‚µ‚ª‚ ‚è‚Ü‚¹‚ñF" & missing
     End If
 
     ClearBody dst, nDst
     nRows = srcLast - 1
     If nRows = 0 Then Exit Sub
 
-    ' è¡¨ç¤ºå½¢å¼ã‚’å…ˆã«å¼•ãç¶™ãï¼ˆæ–‡å­—åˆ—ã®ç¤¾å“¡ç•ªå·ç­‰ãŒæ•°å€¤åŒ–ã•ã‚Œãªã„ã‚ˆã†ã«ï¼‰
+    ' •\¦Œ`®‚ğæ‚Éˆø‚«Œp‚®i•¶š—ñ‚ÌĞˆõ”Ô†“™‚ª”’l‰»‚³‚ê‚È‚¢‚æ‚¤‚Éj
     On Error Resume Next
     For c = 1 To nDst
         dst.Cells(FIRST_ROW, c).Resize(nRows, 1).NumberFormat = src.Cells(2, colMap(c)).NumberFormat
@@ -169,7 +169,7 @@ Private Sub CopyByHeader(ByVal src As Worksheet, ByVal dst As Worksheet)
     On Error GoTo 0
 
     srcVals = src.Range(src.Cells(2, 1), src.Cells(srcLast, nSrc)).Value
-    If Not IsArray(srcVals) Then          ' 1ã‚»ãƒ«ã®ã¿ã®å ´åˆ
+    If Not IsArray(srcVals) Then          ' 1ƒZƒ‹‚Ì‚İ‚Ìê‡
         tmp = srcVals
         ReDim srcVals(1 To 1, 1 To 1)
         srcVals(1, 1) = tmp
@@ -187,20 +187,20 @@ Private Sub CopyByHeader(ByVal src As Worksheet, ByVal dst As Worksheet)
 End Sub
 
 '------------------------------------------------------------------------------
-' è­˜åˆ¥å­åˆ—ã®è¡¨è¨˜çµ±ä¸€ï¼ˆå‰å¾Œç©ºç™½é™¤å»ãƒ»åŠè§’åŒ–ãƒ»å¤§æ–‡å­—åŒ–ï¼‰
+' ¯•Êq—ñ‚Ì•\‹L“ˆêi‘OŒã‹ó”’œ‹E”¼Šp‰»E‘å•¶š‰»j
 '------------------------------------------------------------------------------
 Private Sub NormalizeIds()
-    CleanColumn SH_HR, 1       ' ç¤¾å“¡ç•ªå·
-    CleanColumn SH_ASSET, 1    ' è³‡ç”£ç•ªå·
-    CleanColumn SH_ASSET, 5    ' ã‚·ãƒªã‚¢ãƒ«
-    CleanColumn SH_ASSET, 6    ' ä½¿ç”¨è€…ç¤¾å“¡ç•ªå·
-    CleanColumn SH_INV, 2      ' ã‚·ãƒªã‚¢ãƒ«
-    CleanColumn SH_INV, 3      ' ãƒ­ã‚°ã‚ªãƒ³ãƒ¦ãƒ¼ã‚¶ãƒ¼ï¼ˆç¤¾å“¡ç•ªå·ï¼‰
-    CleanColumn SH_USE, 1      ' ç¤¾å“¡ç•ªå·
+    CleanColumn SH_HR, 1       ' Ğˆõ”Ô†
+    CleanColumn SH_ASSET, 1    ' ‘Y”Ô†
+    CleanColumn SH_ASSET, 5    ' ƒVƒŠƒAƒ‹
+    CleanColumn SH_ASSET, 6    ' g—pÒĞˆõ”Ô†
+    CleanColumn SH_INV, 2      ' ƒVƒŠƒAƒ‹
+    CleanColumn SH_INV, 3      ' ƒƒOƒIƒ“ƒ†[ƒU[iĞˆõ”Ô†j
+    CleanColumn SH_USE, 1      ' Ğˆõ”Ô†
 End Sub
 
 '------------------------------------------------------------------------------
-' æŒ‡å®šåˆ—ã®æ–‡å­—åˆ—ã‚»ãƒ«ã‚’ Trim â†’ åŠè§’ â†’ å¤§æ–‡å­— ã«æ•´å½¢ï¼ˆå¤‰åŒ–ã—ãŸå ´åˆã®ã¿æ›¸ãæˆ»ã—ï¼‰
+' w’è—ñ‚Ì•¶š—ñƒZƒ‹‚ğ Trim ¨ ”¼Šp ¨ ‘å•¶š ‚É®Œ`i•Ï‰»‚µ‚½ê‡‚Ì‚İ‘‚«–ß‚µj
 '------------------------------------------------------------------------------
 Private Sub CleanColumn(ByVal sheetName As String, ByVal col As Long)
     Dim ws As Worksheet
@@ -220,7 +220,7 @@ Private Sub CleanColumn(ByVal sheetName As String, ByVal col As Long)
 End Sub
 
 '------------------------------------------------------------------------------
-' ãƒ‘ã‚¹ã‹ã‚‰ãƒ•ã‚¡ã‚¤ãƒ«åéƒ¨åˆ†ã‚’å–ã‚Šå‡ºã™
+' ƒpƒX‚©‚çƒtƒ@ƒCƒ‹–¼•”•ª‚ğæ‚èo‚·
 '------------------------------------------------------------------------------
 Private Function FileNameOf(ByVal path As String) As String
     Dim p As Long
